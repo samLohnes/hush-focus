@@ -22,6 +22,7 @@
 		300BB58BEFAF51CEFC87CEF3 /* HushDeviceActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 686FABF698774A8270D550AF /* HushDeviceActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		39E00746935F6BFB8FCA1353 /* SharedKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD47C100C6EDABB91F8825B /* SharedKeys.swift */; };
 		3BD4D819B0AD8570E56A71FF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74727578CB6E197B4A3BDA95 /* ContentView.swift */; };
+		40D154C8C20004BF59A028A3 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0C688181ABB07530C9210B /* StatCard.swift */; };
 		42864D23D9E119A3204B6B6D /* HushShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		47D9182A957650C27AA0B603 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA625A004AC6BAD138FB999 /* TimerView.swift */; };
 		4B328D8D28BFEC86ED17CE7B /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
@@ -37,7 +38,9 @@
 		757968D9F4897DC356DBFD3F /* SessionCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61408274B2F994143CBE8126 /* SessionCoordinatorTests.swift */; };
 		757FBFFF45F2935BD8078A0E /* TimerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318592FF75DDD84FE0E0A983 /* TimerProfile.swift */; };
 		78E16E914526EEE4EBA3E523 /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
+		7B7E917E1B81C9822B7245A0 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421C7F3980A9168C9ED5054E /* StatsView.swift */; };
 		7BF9D48AB532A4016368E2E9 /* CircularTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F78D74AF684EFB2D8DFFA /* CircularTimer.swift */; };
+		812029B555BD20701C64BF97 /* StatCardGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23767E88A61F5E54C17F681 /* StatCardGrid.swift */; };
 		82C7026BC7A40D702CE4BBCE /* CircularTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F78D74AF684EFB2D8DFFA /* CircularTimer.swift */; };
 		858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */; };
 		8DDCE6F57FB2ED7F5DA44953 /* BlockingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */; };
@@ -48,10 +51,13 @@
 		9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196F17B99A5B0C8411AF0921 /* HushSpacing.swift */; };
 		9F3D2362A11E53839CAA4730 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */; };
 		A1A39FC6409CDABE5A353B09 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */; };
+		A5AAF8DCBEE6BEFC0BB33B9C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421C7F3980A9168C9ED5054E /* StatsView.swift */; };
 		BA34E5FF9D4BE9A5B88FF6FF /* OverrideCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB62F50A07140D3661DB963 /* OverrideCountdown.swift */; };
 		C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */; };
+		C9871CB86E8B6E60C181DD75 /* StatCardGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23767E88A61F5E54C17F681 /* StatCardGrid.swift */; };
 		CE566993C65C3EB469202966 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E863E8DA6CFB0E9343624E /* FocusSession.swift */; };
 		CFCE56CA6E70E0AC04CEA718 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E863E8DA6CFB0E9343624E /* FocusSession.swift */; };
+		D40C1EC32D9313BD69B109B8 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0C688181ABB07530C9210B /* StatCard.swift */; };
 		D8B207101A4D678B8BBEEE86 /* SharedKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD47C100C6EDABB91F8825B /* SharedKeys.swift */; };
 		D9E069E817B7A62A6A3331EF /* OverrideFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324CF48009AB1E68C1EECBB7 /* OverrideFlowView.swift */; };
 		DA6FA4A118DFACE13EBFD89C /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */; };
@@ -120,6 +126,7 @@
 		3E3C76909438A810BB4627A9 /* ToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastView.swift; sourceTree = "<group>"; };
 		3F050402F5186AD15ECE5533 /* HushButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushButton.swift; sourceTree = "<group>"; };
 		40A93694210E16B8F00798C1 /* ProgressArc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressArc.swift; sourceTree = "<group>"; };
+		421C7F3980A9168C9ED5054E /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		44E218FAC430CCAD578CC0E6 /* Hush.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Hush.entitlements; sourceTree = "<group>"; };
 		48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushDeviceActivityMonitor.swift; sourceTree = "<group>"; };
 		4955C7D7A497A20785D8A8D2 /* HushColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushColors.swift; sourceTree = "<group>"; };
@@ -146,7 +153,9 @@
 		E68B75531B412E3762DAFC8A /* HushShieldActionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushShieldActionDelegate.swift; sourceTree = "<group>"; };
 		E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngine.swift; sourceTree = "<group>"; };
 		E8FB3C9FF468A954E8BF3B49 /* DataManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManagerTests.swift; sourceTree = "<group>"; };
+		EF0C688181ABB07530C9210B /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
 		EFD47C100C6EDABB91F8825B /* SharedKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedKeys.swift; sourceTree = "<group>"; };
+		F23767E88A61F5E54C17F681 /* StatCardGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCardGrid.swift; sourceTree = "<group>"; };
 		F41A24A54775A64159179587 /* HushShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushShieldAction.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -234,6 +243,7 @@
 			isa = PBXGroup;
 			children = (
 				324CF48009AB1E68C1EECBB7 /* OverrideFlowView.swift */,
+				421C7F3980A9168C9ED5054E /* StatsView.swift */,
 				6DA625A004AC6BAD138FB999 /* TimerView.swift */,
 			);
 			path = Organisms;
@@ -244,6 +254,7 @@
 			children = (
 				A61F78D74AF684EFB2D8DFFA /* CircularTimer.swift */,
 				0BB62F50A07140D3661DB963 /* OverrideCountdown.swift */,
+				F23767E88A61F5E54C17F681 /* StatCardGrid.swift */,
 			);
 			path = Molecules;
 			sourceTree = "<group>";
@@ -253,6 +264,7 @@
 			children = (
 				3F050402F5186AD15ECE5533 /* HushButton.swift */,
 				40A93694210E16B8F00798C1 /* ProgressArc.swift */,
+				EF0C688181ABB07530C9210B /* StatCard.swift */,
 				8CD8321C9CE4F1B8A8896050 /* TimerDigits.swift */,
 				3E3C76909438A810BB4627A9 /* ToastView.swift */,
 			);
@@ -507,6 +519,9 @@
 				65D227B04E16061CA563072D /* ProgressArc.swift in Sources */,
 				9A09956A20FA909CD9791246 /* SessionCoordinator.swift in Sources */,
 				D8B207101A4D678B8BBEEE86 /* SharedKeys.swift in Sources */,
+				40D154C8C20004BF59A028A3 /* StatCard.swift in Sources */,
+				812029B555BD20701C64BF97 /* StatCardGrid.swift in Sources */,
+				A5AAF8DCBEE6BEFC0BB33B9C /* StatsView.swift in Sources */,
 				4C137A467B7D700278D5AD7B /* TimerDigits.swift in Sources */,
 				9F3D2362A11E53839CAA4730 /* TimerEngine.swift in Sources */,
 				F4F5C5E6F27F637408AC2B69 /* TimerProfile.swift in Sources */,
@@ -539,6 +554,9 @@
 				71ED37BC6C4F1760CB629A3C /* SessionCoordinator.swift in Sources */,
 				757968D9F4897DC356DBFD3F /* SessionCoordinatorTests.swift in Sources */,
 				6EE9EA1AEC9B7CC55DD24F13 /* SharedKeys.swift in Sources */,
+				D40C1EC32D9313BD69B109B8 /* StatCard.swift in Sources */,
+				C9871CB86E8B6E60C181DD75 /* StatCardGrid.swift in Sources */,
+				7B7E917E1B81C9822B7245A0 /* StatsView.swift in Sources */,
 				023DF518979E1812D8AC5F48 /* TimerDigits.swift in Sources */,
 				A1A39FC6409CDABE5A353B09 /* TimerEngine.swift in Sources */,
 				858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */,
