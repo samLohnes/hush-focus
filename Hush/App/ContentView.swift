@@ -1,11 +1,36 @@
 import SwiftUI
+import SwiftData
 
-/// Root view with a 3-tab layout: Timer, Stats, Profiles.
+/// Root view — shows onboarding on first launch, then the 3-tab layout.
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var coordinator: SessionCoordinator?
+    @State private var hasCompletedOnboarding: Bool?
 
     var body: some View {
+        Group {
+            if let hasCompletedOnboarding, !hasCompletedOnboarding, let coordinator {
+                OnboardingView(
+                    blockingManager: coordinator.blockingManager,
+                    focusManager: coordinator.focusManager,
+                    dataManager: coordinator.dataManager
+                ) {
+                    completeOnboarding()
+                }
+            } else if coordinator != nil {
+                mainTabView
+            } else {
+                ProgressView()
+            }
+        }
+        .onAppear {
+            if coordinator == nil {
+                setupCoordinator()
+            }
+        }
+    }
+
+    private var mainTabView: some View {
         TabView {
             Group {
                 if let coordinator {
@@ -44,11 +69,6 @@ struct ContentView: View {
                 Label("Profiles", systemImage: "list.bullet")
             }
         }
-        .onAppear {
-            if coordinator == nil {
-                setupCoordinator()
-            }
-        }
     }
 
     private func setupCoordinator() {
@@ -62,5 +82,19 @@ struct ContentView: View {
             focusManager: focus,
             dataManager: dm
         )
+
+        // Check onboarding state
+        let settings = try? UserSettings.fetchOrCreate(context: modelContext)
+        hasCompletedOnboarding = settings?.hasCompletedOnboarding ?? false
+    }
+
+    private func completeOnboarding() {
+        if let settings = try? UserSettings.fetchOrCreate(context: modelContext) {
+            settings.hasCompletedOnboarding = true
+            try? modelContext.save()
+        }
+        withAnimation {
+            hasCompletedOnboarding = true
+        }
     }
 }
