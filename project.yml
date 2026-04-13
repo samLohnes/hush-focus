@@ -13,6 +13,27 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 
+schemes:
+  Hush:
+    build:
+      targets:
+        Hush: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HushTests
+
+  HushTests:
+    build:
+      targets:
+        HushTests: [test]
+    test:
+      config: Debug
+      targets:
+        - HushTests
+
 targets:
 
   # ── Main App ──────────────────────────────────────────────
@@ -48,6 +69,21 @@ targets:
       - target: HushDeviceActivity
       - target: HushShieldConfig
       - target: HushShieldAction
+
+  # ── Unit Tests ────────────────────────────────────────────
+  HushTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: HushTests
+      - path: Hush
+        excludes:
+          - "**/.gitkeep"
+          - App/HushApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hush.app.tests
+        GENERATE_INFOPLIST_FILE: true
 
   # ── DeviceActivityMonitor Extension ───────────────────────
   HushDeviceActivity:

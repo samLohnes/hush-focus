@@ -40,4 +40,17 @@ final class UserSettings {
         self.hasShownOnboardingTooltip = hasShownOnboardingTooltip
         self.hasRequestedNotificationPermission = hasRequestedNotificationPermission
     }
+
+    /// Returns the existing singleton settings record, or creates one with defaults.
+    static func fetchOrCreate(context: ModelContext) throws -> UserSettings {
+        let descriptor = FetchDescriptor<UserSettings>()
+        let existing = try context.fetch(descriptor)
+        if let settings = existing.first {
+            return settings
+        }
+        let settings = UserSettings()
+        context.insert(settings)
+        try context.save()
+        return settings
+    }
 }
