@@ -17,13 +17,13 @@ struct StatCard: View {
 
             Text(value)
                 .font(HushTypography.title)
-                .foregroundStyle(accentColor ?? .primary)
+                .foregroundStyle(accentColor ?? HushColors.textPrimary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(HushSpacing.md)
-        .background(Color(.systemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
+        .background(HushColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
+        .shadow(color: HushColors.shadow, radius: 4, y: 2)
     }
 }
 

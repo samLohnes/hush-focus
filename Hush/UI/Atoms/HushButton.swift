@@ -23,7 +23,7 @@ struct HushButton: View {
                 .padding(.vertical, 14)
                 .padding(.horizontal, HushSpacing.lg)
                 .background(backgroundColor)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: HushSpacing.buttonRadius))
         }
         .buttonStyle(.plain)
     }

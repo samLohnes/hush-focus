@@ -7,8 +7,8 @@ struct TimerDigits: View {
 
     var body: some View {
         Text(formatted)
-            .font(HushTypography.timerDigits)
-            .foregroundStyle(.primary)
+            .font(HushTypography.timerDisplay)
+            .foregroundStyle(HushColors.textPrimary)
             .contentTransition(.numericText())
     }
 

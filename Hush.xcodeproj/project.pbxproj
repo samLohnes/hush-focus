@@ -17,6 +17,7 @@
 		1FBC3D44933BE1F567D7F994 /* BlockingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */; };
 		212BCFBBAD5CF65152F86883 /* FocusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315CA607E0BF8A0C109D423D /* FocusManager.swift */; };
 		2465415E4447274B587AB765 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */; };
+		262E05F47704C6BE12418A9B /* HushText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595FEC8D0FAEFEBC932ABDDD /* HushText.swift */; };
 		290218D475E957CE4F48EBE7 /* ProfileListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B23ABE2B0995E45B2C4B834 /* ProfileListView.swift */; };
 		2A3C9386DBD838BA3CDDAE2A /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DA625A004AC6BAD138FB999 /* TimerView.swift */; };
 		2DEDB28BE741492FFE42B5BD /* HushShieldActionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E68B75531B412E3762DAFC8A /* HushShieldActionDelegate.swift */; };
@@ -46,8 +47,10 @@
 		786A92E61C834BAEDA9FCC98 /* ProfileEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B666E085BF7EAF661728565 /* ProfileEditorSheet.swift */; };
 		78E16E914526EEE4EBA3E523 /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
 		7B7E917E1B81C9822B7245A0 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421C7F3980A9168C9ED5054E /* StatsView.swift */; };
+		7BC61B2CEC954AC59A23FB32 /* HushIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63EDA2C9CC5AF2B1B7298AF7 /* HushIcon.swift */; };
 		7BF9D48AB532A4016368E2E9 /* CircularTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F78D74AF684EFB2D8DFFA /* CircularTimer.swift */; };
 		812029B555BD20701C64BF97 /* StatCardGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23767E88A61F5E54C17F681 /* StatCardGrid.swift */; };
+		81AD89208161CAFADD31193A /* HushText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595FEC8D0FAEFEBC932ABDDD /* HushText.swift */; };
 		82C7026BC7A40D702CE4BBCE /* CircularTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61F78D74AF684EFB2D8DFFA /* CircularTimer.swift */; };
 		836C1D48A9BA7A1C1B03F0EA /* DurationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DB1BE25B311D6A0F201A47 /* DurationPicker.swift */; };
 		858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */; };
@@ -66,6 +69,7 @@
 		BA34E5FF9D4BE9A5B88FF6FF /* OverrideCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB62F50A07140D3661DB963 /* OverrideCountdown.swift */; };
 		C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */; };
 		C9871CB86E8B6E60C181DD75 /* StatCardGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23767E88A61F5E54C17F681 /* StatCardGrid.swift */; };
+		C9CD5D4E51B20CC382F65F9B /* HushIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63EDA2C9CC5AF2B1B7298AF7 /* HushIcon.swift */; };
 		CE566993C65C3EB469202966 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E863E8DA6CFB0E9343624E /* FocusSession.swift */; };
 		CFCE56CA6E70E0AC04CEA718 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E863E8DA6CFB0E9343624E /* FocusSession.swift */; };
 		D40C1EC32D9313BD69B109B8 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF0C688181ABB07530C9210B /* StatCard.swift */; };
@@ -143,8 +147,10 @@
 		44E218FAC430CCAD578CC0E6 /* Hush.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Hush.entitlements; sourceTree = "<group>"; };
 		48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushDeviceActivityMonitor.swift; sourceTree = "<group>"; };
 		4955C7D7A497A20785D8A8D2 /* HushColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushColors.swift; sourceTree = "<group>"; };
+		595FEC8D0FAEFEBC932ABDDD /* HushText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushText.swift; sourceTree = "<group>"; };
 		5F8C350808CCDCB09600B369 /* ProfileRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRow.swift; sourceTree = "<group>"; };
 		61408274B2F994143CBE8126 /* SessionCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinatorTests.swift; sourceTree = "<group>"; };
+		63EDA2C9CC5AF2B1B7298AF7 /* HushIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushIcon.swift; sourceTree = "<group>"; };
 		664D0852F7C4BB53CCD3F928 /* Hush.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		686FABF698774A8270D550AF /* HushDeviceActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushDeviceActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
@@ -286,6 +292,8 @@
 			isa = PBXGroup;
 			children = (
 				3F050402F5186AD15ECE5533 /* HushButton.swift */,
+				63EDA2C9CC5AF2B1B7298AF7 /* HushIcon.swift */,
+				595FEC8D0FAEFEBC932ABDDD /* HushText.swift */,
 				B1B22B2DEF787D59FF22FEBE /* PresetChip.swift */,
 				40A93694210E16B8F00798C1 /* ProgressArc.swift */,
 				EF0C688181ABB07530C9210B /* StatCard.swift */,
@@ -536,7 +544,9 @@
 				96EFFAB2D6722D272503D31F /* HushButton.swift in Sources */,
 				FEBAB636B529F949162D198C /* HushColors.swift in Sources */,
 				4B328D8D28BFEC86ED17CE7B /* HushHaptics.swift in Sources */,
+				7BC61B2CEC954AC59A23FB32 /* HushIcon.swift in Sources */,
 				9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */,
+				81AD89208161CAFADD31193A /* HushText.swift in Sources */,
 				8E04BDBE4319466E798D15C4 /* HushTypography.swift in Sources */,
 				BA34E5FF9D4BE9A5B88FF6FF /* OverrideCountdown.swift in Sources */,
 				C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */,
@@ -576,7 +586,9 @@
 				FC0D520079877D538C9A7DEC /* HushButton.swift in Sources */,
 				DB914EA87DBDD3C7DC65B6DB /* HushColors.swift in Sources */,
 				78E16E914526EEE4EBA3E523 /* HushHaptics.swift in Sources */,
+				C9CD5D4E51B20CC382F65F9B /* HushIcon.swift in Sources */,
 				0E964FDBB145AF937AB5CD58 /* HushSpacing.swift in Sources */,
+				262E05F47704C6BE12418A9B /* HushText.swift in Sources */,
 				93956AC5AB530F41FD56F591 /* HushTypography.swift in Sources */,
 				2E947D5BA3DBE193673F4F0B /* OverrideCountdown.swift in Sources */,
 				F45BFDFA390C4B87F36FC46D /* OverrideEvent.swift in Sources */,
