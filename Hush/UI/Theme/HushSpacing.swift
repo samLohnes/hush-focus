@@ -1,7 +1,11 @@
 import SwiftUI
 
 /// App-wide spacing constants.
-/// Full implementation in Task 11.
 enum HushSpacing {
-    // TODO: Define spacing tokens (Task 11)
+    static let xs: CGFloat = 4
+    static let sm: CGFloat = 8
+    static let md: CGFloat = 16
+    static let lg: CGFloat = 24
+    static let xl: CGFloat = 32
+    static let xxl: CGFloat = 48
 }
