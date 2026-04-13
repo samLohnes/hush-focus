@@ -22,6 +22,7 @@ schemes:
       config: Debug
     test:
       config: Debug
+      gatherCoverageData: true
       targets:
         - HushTests
 
@@ -31,6 +32,9 @@ schemes:
         HushTests: [test]
     test:
       config: Debug
+      gatherCoverageData: true
+      coverageTargets:
+        - HushTests
       targets:
         - HushTests
 
