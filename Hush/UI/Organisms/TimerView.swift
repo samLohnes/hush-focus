@@ -35,6 +35,15 @@ struct TimerView: View {
         }
         .toast(isPresented: $showBlockingToast, message: "App blocking is off. Enable in Settings.")
         .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Enable in Settings.")
+        .fullScreenCover(isPresented: .init(
+            get: { coordinator.isOverrideInProgress },
+            set: { if !$0 { coordinator.cancelOverride() } }
+        )) {
+            OverrideFlowView(
+                coordinator: coordinator,
+                totalDelay: 15
+            )
+        }
         .onAppear {
             if activeProfileId == nil {
                 activeProfileId = profiles.first?.id
