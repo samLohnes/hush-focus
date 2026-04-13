@@ -1,0 +1,723 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B1DBB6724D5BCA4EB74EDFF /* HushShieldConfigProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF3FE5BA84D87C6ABFDB8CB /* HushShieldConfigProvider.swift */; };
+		212BCFBBAD5CF65152F86883 /* FocusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315CA607E0BF8A0C109D423D /* FocusManager.swift */; };
+		2DEDB28BE741492FFE42B5BD /* HushShieldActionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E68B75531B412E3762DAFC8A /* HushShieldActionDelegate.swift */; };
+		300BB58BEFAF51CEFC87CEF3 /* HushDeviceActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 686FABF698774A8270D550AF /* HushDeviceActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3BD4D819B0AD8570E56A71FF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74727578CB6E197B4A3BDA95 /* ContentView.swift */; };
+		42864D23D9E119A3204B6B6D /* HushShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4B328D8D28BFEC86ED17CE7B /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
+		679E7FB1E5248F080E391BB7 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1B08BB3FA88A4437C63DB5 /* HushApp.swift */; };
+		74FC2733F3D3DDFAD5D761BC /* HushShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D57266D54E1E9843EE72A58B /* HushShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8DDCE6F57FB2ED7F5DA44953 /* BlockingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */; };
+		8E04BDBE4319466E798D15C4 /* HushTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD590810F01DA23BFE213D07 /* HushTypography.swift */; };
+		9A09956A20FA909CD9791246 /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */; };
+		9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196F17B99A5B0C8411AF0921 /* HushSpacing.swift */; };
+		9F3D2362A11E53839CAA4730 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */; };
+		C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */; };
+		CE566993C65C3EB469202966 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E863E8DA6CFB0E9343624E /* FocusSession.swift */; };
+		DA6FA4A118DFACE13EBFD89C /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */; };
+		EFB164EED0332344638A1123 /* HushDeviceActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */; };
+		F4F5C5E6F27F637408AC2B69 /* TimerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318592FF75DDD84FE0E0A983 /* TimerProfile.swift */; };
+		FEBAB636B529F949162D198C /* HushColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4955C7D7A497A20785D8A8D2 /* HushColors.swift */; };
+		FF97B03AE15069A15365D9DA /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E39CD40EF360CE781ED0511 /* UserSettings.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0286AA29FE58D655F9A0D90E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F21E0AB7C84BD6590133952 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 57E35384D7C6F462FBE2C4E5;
+			remoteInfo = HushDeviceActivity;
+		};
+		42EDE61B47250A44F3548B35 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F21E0AB7C84BD6590133952 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFEEEBA3B91DF6C1BB1F1294;
+			remoteInfo = HushShieldConfig;
+		};
+		ED68062FA7C3EBB61012ECE7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F21E0AB7C84BD6590133952 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6C50E51ADFE12616C63EF3C8;
+			remoteInfo = HushShieldAction;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EE2EC0B57263472A712FC82D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				300BB58BEFAF51CEFC87CEF3 /* HushDeviceActivity.appex in Embed Foundation Extensions */,
+				42864D23D9E119A3204B6B6D /* HushShieldConfig.appex in Embed Foundation Extensions */,
+				74FC2733F3D3DDFAD5D761BC /* HushShieldAction.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0E39CD40EF360CE781ED0511 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		196F17B99A5B0C8411AF0921 /* HushSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushSpacing.swift; sourceTree = "<group>"; };
+		1D1B08BB3FA88A4437C63DB5 /* HushApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushApp.swift; sourceTree = "<group>"; };
+		24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockingManager.swift; sourceTree = "<group>"; };
+		315CA607E0BF8A0C109D423D /* FocusManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusManager.swift; sourceTree = "<group>"; };
+		318592FF75DDD84FE0E0A983 /* TimerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerProfile.swift; sourceTree = "<group>"; };
+		44E218FAC430CCAD578CC0E6 /* Hush.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Hush.entitlements; sourceTree = "<group>"; };
+		48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushDeviceActivityMonitor.swift; sourceTree = "<group>"; };
+		4955C7D7A497A20785D8A8D2 /* HushColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushColors.swift; sourceTree = "<group>"; };
+		664D0852F7C4BB53CCD3F928 /* Hush.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		686FABF698774A8270D550AF /* HushDeviceActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushDeviceActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
+		74727578CB6E197B4A3BDA95 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataManager.swift; sourceTree = "<group>"; };
+		8FD890C9145E42C4330BF7DB /* HushHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushHaptics.swift; sourceTree = "<group>"; };
+		97E863E8DA6CFB0E9343624E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
+		9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2DABE3E481830CB940DCD12 /* HushShieldConfig.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushShieldConfig.entitlements; sourceTree = "<group>"; };
+		CC48406F983936B4C94C059C /* HushDeviceActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushDeviceActivity.entitlements; sourceTree = "<group>"; };
+		CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverrideEvent.swift; sourceTree = "<group>"; };
+		D57266D54E1E9843EE72A58B /* HushShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD590810F01DA23BFE213D07 /* HushTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushTypography.swift; sourceTree = "<group>"; };
+		DFF3FE5BA84D87C6ABFDB8CB /* HushShieldConfigProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushShieldConfigProvider.swift; sourceTree = "<group>"; };
+		E68B75531B412E3762DAFC8A /* HushShieldActionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushShieldActionDelegate.swift; sourceTree = "<group>"; };
+		E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngine.swift; sourceTree = "<group>"; };
+		F41A24A54775A64159179587 /* HushShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushShieldAction.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		17CC23A2E5CB54BFF47181A1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				97E863E8DA6CFB0E9343624E /* FocusSession.swift */,
+				CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */,
+				318592FF75DDD84FE0E0A983 /* TimerProfile.swift */,
+				0E39CD40EF360CE781ED0511 /* UserSettings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1E759806BB5FA2B6ED99717A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				74727578CB6E197B4A3BDA95 /* ContentView.swift */,
+				1D1B08BB3FA88A4437C63DB5 /* HushApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2141B7C04FC0DDA979BCAC32 = {
+			isa = PBXGroup;
+			children = (
+				3AF32BD3ED2042D0DB9171AF /* Hush */,
+				AF784E7574ABE330D9174F6C /* HushDeviceActivity */,
+				DE0DC9A32FF3B426DD20776A /* HushShieldAction */,
+				BE81FF200A1E012B8617DE31 /* HushShieldConfig */,
+				E3B8C55CC9776F358EDB9706 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		26D5DC6E1691904117170A83 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				33CF5B7612FD58001AEA42E5 /* Theme */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		33CF5B7612FD58001AEA42E5 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				4955C7D7A497A20785D8A8D2 /* HushColors.swift */,
+				8FD890C9145E42C4330BF7DB /* HushHaptics.swift */,
+				196F17B99A5B0C8411AF0921 /* HushSpacing.swift */,
+				DD590810F01DA23BFE213D07 /* HushTypography.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		353FFEC9F8642354689FBA99 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */,
+				7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */,
+				315CA607E0BF8A0C109D423D /* FocusManager.swift */,
+				68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */,
+				E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		3AF32BD3ED2042D0DB9171AF /* Hush */ = {
+			isa = PBXGroup;
+			children = (
+				44E218FAC430CCAD578CC0E6 /* Hush.entitlements */,
+				1E759806BB5FA2B6ED99717A /* App */,
+				17CC23A2E5CB54BFF47181A1 /* Models */,
+				353FFEC9F8642354689FBA99 /* Services */,
+				26D5DC6E1691904117170A83 /* UI */,
+			);
+			path = Hush;
+			sourceTree = "<group>";
+		};
+		AF784E7574ABE330D9174F6C /* HushDeviceActivity */ = {
+			isa = PBXGroup;
+			children = (
+				CC48406F983936B4C94C059C /* HushDeviceActivity.entitlements */,
+				48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */,
+			);
+			path = HushDeviceActivity;
+			sourceTree = "<group>";
+		};
+		BE81FF200A1E012B8617DE31 /* HushShieldConfig */ = {
+			isa = PBXGroup;
+			children = (
+				C2DABE3E481830CB940DCD12 /* HushShieldConfig.entitlements */,
+				DFF3FE5BA84D87C6ABFDB8CB /* HushShieldConfigProvider.swift */,
+			);
+			path = HushShieldConfig;
+			sourceTree = "<group>";
+		};
+		DE0DC9A32FF3B426DD20776A /* HushShieldAction */ = {
+			isa = PBXGroup;
+			children = (
+				F41A24A54775A64159179587 /* HushShieldAction.entitlements */,
+				E68B75531B412E3762DAFC8A /* HushShieldActionDelegate.swift */,
+			);
+			path = HushShieldAction;
+			sourceTree = "<group>";
+		};
+		E3B8C55CC9776F358EDB9706 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				664D0852F7C4BB53CCD3F928 /* Hush.app */,
+				686FABF698774A8270D550AF /* HushDeviceActivity.appex */,
+				D57266D54E1E9843EE72A58B /* HushShieldAction.appex */,
+				9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2B3E4653A7BBE0607CCC48A4 /* Hush */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 177968F7A9DE2E587E4673AC /* Build configuration list for PBXNativeTarget "Hush" */;
+			buildPhases = (
+				3B5BE0B8938861B0F0795209 /* Sources */,
+				EE2EC0B57263472A712FC82D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6E692335A032DA438933B01A /* PBXTargetDependency */,
+				BA3DF437C03D8B494215149E /* PBXTargetDependency */,
+				1FCFB2A41031DEA8224FAF63 /* PBXTargetDependency */,
+			);
+			name = Hush;
+			packageProductDependencies = (
+			);
+			productName = Hush;
+			productReference = 664D0852F7C4BB53CCD3F928 /* Hush.app */;
+			productType = "com.apple.product-type.application";
+		};
+		57E35384D7C6F462FBE2C4E5 /* HushDeviceActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 204BC6958505A9E563382237 /* Build configuration list for PBXNativeTarget "HushDeviceActivity" */;
+			buildPhases = (
+				274E0C4730863D2F6478E2A2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HushDeviceActivity;
+			packageProductDependencies = (
+			);
+			productName = HushDeviceActivity;
+			productReference = 686FABF698774A8270D550AF /* HushDeviceActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6C50E51ADFE12616C63EF3C8 /* HushShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D118B7BF08032C83C798CE1 /* Build configuration list for PBXNativeTarget "HushShieldAction" */;
+			buildPhases = (
+				332B4C7CA75365038E1366A6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HushShieldAction;
+			packageProductDependencies = (
+			);
+			productName = HushShieldAction;
+			productReference = D57266D54E1E9843EE72A58B /* HushShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EFEEEBA3B91DF6C1BB1F1294 /* HushShieldConfig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B588AD607AB6AE7F35AE6845 /* Build configuration list for PBXNativeTarget "HushShieldConfig" */;
+			buildPhases = (
+				2DCAEFE3C695D0266B0E1F88 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HushShieldConfig;
+			packageProductDependencies = (
+			);
+			productName = HushShieldConfig;
+			productReference = 9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0F21E0AB7C84BD6590133952 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					2B3E4653A7BBE0607CCC48A4 = {
+						DevelopmentTeam = "";
+					};
+					57E35384D7C6F462FBE2C4E5 = {
+						DevelopmentTeam = "";
+					};
+					6C50E51ADFE12616C63EF3C8 = {
+						DevelopmentTeam = "";
+					};
+					EFEEEBA3B91DF6C1BB1F1294 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 5E562B37A696A22839D3BF87 /* Build configuration list for PBXProject "Hush" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2141B7C04FC0DDA979BCAC32;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E3B8C55CC9776F358EDB9706 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2B3E4653A7BBE0607CCC48A4 /* Hush */,
+				57E35384D7C6F462FBE2C4E5 /* HushDeviceActivity */,
+				6C50E51ADFE12616C63EF3C8 /* HushShieldAction */,
+				EFEEEBA3B91DF6C1BB1F1294 /* HushShieldConfig */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		274E0C4730863D2F6478E2A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EFB164EED0332344638A1123 /* HushDeviceActivityMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2DCAEFE3C695D0266B0E1F88 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B1DBB6724D5BCA4EB74EDFF /* HushShieldConfigProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		332B4C7CA75365038E1366A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DEDB28BE741492FFE42B5BD /* HushShieldActionDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B5BE0B8938861B0F0795209 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8DDCE6F57FB2ED7F5DA44953 /* BlockingManager.swift in Sources */,
+				3BD4D819B0AD8570E56A71FF /* ContentView.swift in Sources */,
+				DA6FA4A118DFACE13EBFD89C /* DataManager.swift in Sources */,
+				212BCFBBAD5CF65152F86883 /* FocusManager.swift in Sources */,
+				CE566993C65C3EB469202966 /* FocusSession.swift in Sources */,
+				679E7FB1E5248F080E391BB7 /* HushApp.swift in Sources */,
+				FEBAB636B529F949162D198C /* HushColors.swift in Sources */,
+				4B328D8D28BFEC86ED17CE7B /* HushHaptics.swift in Sources */,
+				9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */,
+				8E04BDBE4319466E798D15C4 /* HushTypography.swift in Sources */,
+				C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */,
+				9A09956A20FA909CD9791246 /* SessionCoordinator.swift in Sources */,
+				9F3D2362A11E53839CAA4730 /* TimerEngine.swift in Sources */,
+				F4F5C5E6F27F637408AC2B69 /* TimerProfile.swift in Sources */,
+				FF97B03AE15069A15365D9DA /* UserSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1FCFB2A41031DEA8224FAF63 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6C50E51ADFE12616C63EF3C8 /* HushShieldAction */;
+			targetProxy = ED68062FA7C3EBB61012ECE7 /* PBXContainerItemProxy */;
+		};
+		6E692335A032DA438933B01A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 57E35384D7C6F462FBE2C4E5 /* HushDeviceActivity */;
+			targetProxy = 0286AA29FE58D655F9A0D90E /* PBXContainerItemProxy */;
+		};
+		BA3DF437C03D8B494215149E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFEEEBA3B91DF6C1BB1F1294 /* HushShieldConfig */;
+			targetProxy = 42EDE61B47250A44F3548B35 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A8D4D0F2032A9B637FE6B21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Hush/Hush.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_GENERATION_MODE = GeneratedFile;
+				INFOPLIST_KEY_CFBundleURLTypes = "<array>\n  <dict>\n    <key>CFBundleURLSchemes</key>\n    <array>\n      <string>hush</string>\n    </array>\n  </dict>\n</array>\n";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1FAC0BCB90171D57937F6700 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		40D72A667D2BFF95E4C35DD5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushShieldAction/HushShieldAction.entitlements;
+				INFOPLIST_FILE = HushShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushShieldAction;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5A7331402C57388FC0819F74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		6DBB96D1DC366948035ECD48 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Hush/Hush.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_GENERATION_MODE = GeneratedFile;
+				INFOPLIST_KEY_CFBundleURLTypes = "<array>\n  <dict>\n    <key>CFBundleURLSchemes</key>\n    <array>\n      <string>hush</string>\n    </array>\n  </dict>\n</array>\n";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		716A2C4097AF6C910CAAA199 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushShieldConfig/HushShieldConfig.entitlements;
+				INFOPLIST_FILE = HushShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushShieldConfig;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9A834ED8AAEADC7302C839F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushDeviceActivity/HushDeviceActivity.entitlements;
+				INFOPLIST_FILE = HushDeviceActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushDeviceActivity;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F1B087E95AE41D0DBCE3C79F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushShieldAction/HushShieldAction.entitlements;
+				INFOPLIST_FILE = HushShieldAction/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushShieldAction;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F4394DCCAC43A3A9EE4D7119 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushShieldConfig/HushShieldConfig.entitlements;
+				INFOPLIST_FILE = HushShieldConfig/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushShieldConfig;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F4B3BF2BDDED5D59FE3249AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = HushDeviceActivity/HushDeviceActivity.entitlements;
+				INFOPLIST_FILE = HushDeviceActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hush.app.HushDeviceActivity;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		177968F7A9DE2E587E4673AC /* Build configuration list for PBXNativeTarget "Hush" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A8D4D0F2032A9B637FE6B21 /* Debug */,
+				6DBB96D1DC366948035ECD48 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		204BC6958505A9E563382237 /* Build configuration list for PBXNativeTarget "HushDeviceActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4B3BF2BDDED5D59FE3249AC /* Debug */,
+				9A834ED8AAEADC7302C839F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5E562B37A696A22839D3BF87 /* Build configuration list for PBXProject "Hush" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7331402C57388FC0819F74 /* Debug */,
+				1FAC0BCB90171D57937F6700 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7D118B7BF08032C83C798CE1 /* Build configuration list for PBXNativeTarget "HushShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1B087E95AE41D0DBCE3C79F /* Debug */,
+				40D72A667D2BFF95E4C35DD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B588AD607AB6AE7F35AE6845 /* Build configuration list for PBXNativeTarget "HushShieldConfig" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4394DCCAC43A3A9EE4D7119 /* Debug */,
+				716A2C4097AF6C910CAAA199 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0F21E0AB7C84BD6590133952 /* Project object */;
+}

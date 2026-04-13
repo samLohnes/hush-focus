@@ -1,0 +1,44 @@
+import SwiftUI
+import SwiftData
+
+/// Main entry point for the Hush app.
+@main
+struct HushApp: App {
+    /// Shared SwiftData model container using the App Group container for extension access.
+    let modelContainer: ModelContainer
+
+    init() {
+        do {
+            let schema = Schema([
+                TimerProfile.self,
+                FocusSession.self,
+                OverrideEvent.self,
+                UserSettings.self,
+            ])
+            let config = ModelConfiguration(
+                "Hush",
+                schema: schema,
+                url: HushApp.sharedStoreURL,
+                cloudKitDatabase: .none
+            )
+            modelContainer = try ModelContainer(for: schema, configurations: [config])
+        } catch {
+            fatalError("Failed to create SwiftData ModelContainer: \(error)")
+        }
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+        .modelContainer(modelContainer)
+    }
+
+    /// URL for the shared SwiftData store within the App Group container.
+    static var sharedStoreURL: URL {
+        let containerURL = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: "group.com.hush.shared"
+        )!
+        return containerURL.appendingPathComponent("Hush.store")
+    }
+}
