@@ -28,10 +28,21 @@ struct ContentView: View {
             .tabItem {
                 Label("Stats", systemImage: "chart.bar.fill")
             }
-            ProfilesPlaceholderView()
-                .tabItem {
-                    Label("Profiles", systemImage: "list.bullet")
+
+            Group {
+                if let coordinator {
+                    ProfileListView(
+                        dataManager: coordinator.dataManager,
+                        blockingManager: coordinator.blockingManager,
+                        isSessionActive: coordinator.isSessionActive
+                    )
+                } else {
+                    ProgressView()
                 }
+            }
+            .tabItem {
+                Label("Profiles", systemImage: "list.bullet")
+            }
         }
         .onAppear {
             if coordinator == nil {
@@ -51,19 +62,5 @@ struct ContentView: View {
             focusManager: focus,
             dataManager: dm
         )
-    }
-}
-
-// MARK: - Placeholder Views
-
-/// Placeholder for the Profiles tab until ProfileListView is implemented.
-struct ProfilesPlaceholderView: View {
-    var body: some View {
-        NavigationStack {
-            Text("Profiles")
-                .font(.largeTitle)
-                .foregroundStyle(.secondary)
-                .navigationTitle("Profiles")
-        }
     }
 }
