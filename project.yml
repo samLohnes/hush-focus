@@ -48,6 +48,7 @@ targets:
       - path: Hush
         excludes:
           - "**/.gitkeep"
+      - path: Shared
     entitlements:
       path: Hush/Hush.entitlements
     settings:
@@ -84,6 +85,7 @@ targets:
         excludes:
           - "**/.gitkeep"
           - App/HushApp.swift
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hush.app.tests
@@ -97,6 +99,7 @@ targets:
       - path: HushDeviceActivity
         excludes:
           - Info.plist
+      - path: Shared
     info:
       path: HushDeviceActivity/Info.plist
       properties:
@@ -117,6 +120,7 @@ targets:
       - path: HushShieldConfig
         excludes:
           - Info.plist
+      - path: Shared
     info:
       path: HushShieldConfig/Info.plist
       properties:
@@ -137,6 +141,7 @@ targets:
       - path: HushShieldAction
         excludes:
           - Info.plist
+      - path: Shared
     info:
       path: HushShieldAction/Info.plist
       properties:
