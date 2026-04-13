@@ -34,11 +34,15 @@ struct HushApp: App {
         .modelContainer(modelContainer)
     }
 
-    /// URL for the shared SwiftData store within the App Group container.
+    /// URL for the shared SwiftData store. Uses the App Group container when available
+    /// (device with entitlements), falls back to the default app support directory (simulator).
     static var sharedStoreURL: URL {
-        let containerURL = FileManager.default.containerURL(
+        if let containerURL = FileManager.default.containerURL(
             forSecurityApplicationGroupIdentifier: "group.com.hush.shared"
-        )!
-        return containerURL.appendingPathComponent("Hush.store")
+        ) {
+            return containerURL.appendingPathComponent("Hush.store")
+        }
+        // Fallback for simulator / missing entitlement
+        return URL.applicationSupportDirectory.appendingPathComponent("Hush.store")
     }
 }

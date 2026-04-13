@@ -21,6 +21,13 @@ struct HushFocusFilter: SetFocusFilterIntent {
     }
 }
 
+/// Protocol for Focus mode operations, enabling test mocks.
+protocol FocusManaging {
+    var isSetUp: Bool { get set }
+    func activateFocus()
+    func deactivateFocus()
+}
+
 // MARK: - FocusManager
 
 /// Manages iOS Focus mode (DND) integration.
@@ -31,7 +38,7 @@ struct HushFocusFilter: SetFocusFilterIntent {
 /// can be activated via Shortcuts automations triggered by the app.
 ///
 /// Consumed by SessionCoordinator — not called directly from UI.
-final class FocusManager {
+final class FocusManager: FocusManaging {
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = SharedKeys.sharedDefaults) {

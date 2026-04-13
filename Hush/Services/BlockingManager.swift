@@ -3,11 +3,21 @@ import FamilyControls
 import ManagedSettings
 import DeviceActivity
 
+/// Protocol for app blocking operations, enabling test mocks.
+protocol BlockingManaging {
+    var isAuthorized: Bool { get }
+    func requestAuthorization() async -> Bool
+    func applyShields(for profile: TimerProfile)
+    func removeAllShields()
+    func registerSchedules(for profile: TimerProfile, startingAt start: Date)
+    func unregisterAllSchedules()
+}
+
 /// Manages app blocking via FamilyControls / ManagedSettings / DeviceActivity.
 ///
 /// This is the single owner of all `DeviceActivityCenter` and `ManagedSettingsStore` operations.
 /// No other object should interact with these frameworks directly.
-final class BlockingManager {
+final class BlockingManager: BlockingManaging {
     /// Named store for Hush's managed settings.
     private let store = ManagedSettingsStore(named: .init("hush"))
     /// Center for registering device activity schedules.

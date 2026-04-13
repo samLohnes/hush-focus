@@ -27,6 +27,7 @@
 		6EE9EA1AEC9B7CC55DD24F13 /* SharedKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD47C100C6EDABB91F8825B /* SharedKeys.swift */; };
 		71ED37BC6C4F1760CB629A3C /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */; };
 		74FC2733F3D3DDFAD5D761BC /* HushShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D57266D54E1E9843EE72A58B /* HushShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		757968D9F4897DC356DBFD3F /* SessionCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61408274B2F994143CBE8126 /* SessionCoordinatorTests.swift */; };
 		757FBFFF45F2935BD8078A0E /* TimerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318592FF75DDD84FE0E0A983 /* TimerProfile.swift */; };
 		78E16E914526EEE4EBA3E523 /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
 		858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */; };
@@ -101,6 +102,7 @@
 		44E218FAC430CCAD578CC0E6 /* Hush.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Hush.entitlements; sourceTree = "<group>"; };
 		48C8332FA53908DE08D11749 /* HushDeviceActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushDeviceActivityMonitor.swift; sourceTree = "<group>"; };
 		4955C7D7A497A20785D8A8D2 /* HushColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushColors.swift; sourceTree = "<group>"; };
+		61408274B2F994143CBE8126 /* SessionCoordinatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinatorTests.swift; sourceTree = "<group>"; };
 		664D0852F7C4BB53CCD3F928 /* Hush.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		686FABF698774A8270D550AF /* HushDeviceActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushDeviceActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 			isa = PBXGroup;
 			children = (
 				E8FB3C9FF468A954E8BF3B49 /* DataManagerTests.swift */,
+				61408274B2F994143CBE8126 /* SessionCoordinatorTests.swift */,
 				B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */,
 			);
 			path = HushTests;
@@ -465,6 +468,7 @@
 				93956AC5AB530F41FD56F591 /* HushTypography.swift in Sources */,
 				F45BFDFA390C4B87F36FC46D /* OverrideEvent.swift in Sources */,
 				71ED37BC6C4F1760CB629A3C /* SessionCoordinator.swift in Sources */,
+				757968D9F4897DC356DBFD3F /* SessionCoordinatorTests.swift in Sources */,
 				6EE9EA1AEC9B7CC55DD24F13 /* SharedKeys.swift in Sources */,
 				A1A39FC6409CDABE5A353B09 /* TimerEngine.swift in Sources */,
 				858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */,

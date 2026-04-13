@@ -9,7 +9,9 @@ enum SharedKeys {
     static let overrideRequestedAt = "overrideRequestedAt"
     static let activeProfileBlockedApps = "activeProfileBlockedApps"
 
+    /// Shared UserDefaults. Uses the App Group suite when available,
+    /// falls back to standard UserDefaults (simulator / missing entitlement).
     static var sharedDefaults: UserDefaults {
-        UserDefaults(suiteName: suiteName)!
+        UserDefaults(suiteName: suiteName) ?? .standard
     }
 }
