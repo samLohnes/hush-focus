@@ -29,7 +29,7 @@ schemes:
   HushTests:
     build:
       targets:
-        HushTests: [test]
+        HushTests: all
     test:
       config: Debug
       gatherCoverageData: true

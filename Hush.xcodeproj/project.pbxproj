@@ -25,6 +25,7 @@
 		74FC2733F3D3DDFAD5D761BC /* HushShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D57266D54E1E9843EE72A58B /* HushShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		757FBFFF45F2935BD8078A0E /* TimerProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318592FF75DDD84FE0E0A983 /* TimerProfile.swift */; };
 		78E16E914526EEE4EBA3E523 /* HushHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD890C9145E42C4330BF7DB /* HushHaptics.swift */; };
+		858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */; };
 		8DDCE6F57FB2ED7F5DA44953 /* BlockingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */; };
 		8E04BDBE4319466E798D15C4 /* HushTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD590810F01DA23BFE213D07 /* HushTypography.swift */; };
 		93956AC5AB530F41FD56F591 /* HushTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD590810F01DA23BFE213D07 /* HushTypography.swift */; };
@@ -104,6 +105,7 @@
 		8FD890C9145E42C4330BF7DB /* HushHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushHaptics.swift; sourceTree = "<group>"; };
 		97E863E8DA6CFB0E9343624E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
 		9E8C75B3B4BE3F2F9FE4A596 /* HushShieldConfig.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HushShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngineTests.swift; sourceTree = "<group>"; };
 		C2DABE3E481830CB940DCD12 /* HushShieldConfig.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushShieldConfig.entitlements; sourceTree = "<group>"; };
 		CC48406F983936B4C94C059C /* HushDeviceActivity.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HushDeviceActivity.entitlements; sourceTree = "<group>"; };
 		CCA0A1827F91502B10ECD001 /* OverrideEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverrideEvent.swift; sourceTree = "<group>"; };
@@ -196,6 +198,7 @@
 			isa = PBXGroup;
 			children = (
 				E8FB3C9FF468A954E8BF3B49 /* DataManagerTests.swift */,
+				B7AB1F2F911A38A31CA7D049 /* TimerEngineTests.swift */,
 			);
 			path = HushTests;
 			sourceTree = "<group>";
@@ -444,6 +447,7 @@
 				F45BFDFA390C4B87F36FC46D /* OverrideEvent.swift in Sources */,
 				71ED37BC6C4F1760CB629A3C /* SessionCoordinator.swift in Sources */,
 				A1A39FC6409CDABE5A353B09 /* TimerEngine.swift in Sources */,
+				858769D182DFA23FD60D4A50 /* TimerEngineTests.swift in Sources */,
 				757FBFFF45F2935BD8078A0E /* TimerProfile.swift in Sources */,
 				6DAF23B1E2F3D62363BC7DB0 /* UserSettings.swift in Sources */,
 			);
