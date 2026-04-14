@@ -38,7 +38,7 @@ struct HushApp: App {
     /// (device with entitlements), falls back to the default app support directory (simulator).
     static var sharedStoreURL: URL {
         if let containerURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.hush.shared"
+            forSecurityApplicationGroupIdentifier: "group.com.hush-focus.shared"
         ) {
             return containerURL.appendingPathComponent("Hush.store")
         }

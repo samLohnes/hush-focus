@@ -2,7 +2,7 @@ import Foundation
 
 /// Constants for shared state between the main app and extensions via App Group UserDefaults.
 enum SharedKeys {
-    static let suiteName = "group.com.hush.shared"
+    static let suiteName = "group.com.hush-focus.shared"
     static let isSessionActive = "isSessionActive"
     static let currentIntervalEndTime = "currentIntervalEndTime"
     static let overrideRequested = "overrideRequested"
