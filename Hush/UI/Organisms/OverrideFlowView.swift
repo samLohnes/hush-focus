@@ -38,7 +38,7 @@ struct OverrideFlowView: View {
 
                 // Subtle hint that this is a pause, not a dead end
                 if coordinator.isOverrideCountdownActive {
-                    Text("Navigating away will reset the timer.")
+                    Text("Navigating away will cancel the override.")
                         .font(HushTypography.caption)
                         .foregroundStyle(HushColors.textSecondary.opacity(0.4))
                         .padding(.bottom, HushSpacing.xl)
@@ -50,9 +50,7 @@ struct OverrideFlowView: View {
         .interactiveDismissDisabled()
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase != .active, coordinator.isOverrideInProgress {
-                // Dismiss the flow but keep the shared defaults flag so it
-                // restarts fresh on foreground return
-                coordinator.dismissOverrideForBackground()
+                coordinator.cancelOverride()
             }
         }
     }

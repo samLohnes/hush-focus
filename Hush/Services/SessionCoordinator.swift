@@ -164,6 +164,10 @@ final class SessionCoordinator: TimerEngineDelegate {
             return
         }
 
+        // Write the flag so foreground checks can re-trigger after background dismiss
+        defaults.set(true, forKey: SharedKeys.overrideRequested)
+        defaults.set(Date().timeIntervalSinceReferenceDate, forKey: SharedKeys.overrideRequestedAt)
+
         let delaySeconds = (try? getOverrideDelay()) ?? 15
 
         isOverrideInProgress = true
@@ -204,13 +208,6 @@ final class SessionCoordinator: TimerEngineDelegate {
         clearOverrideFlag()
     }
 
-    /// Dismisses the override flow when the app backgrounds.
-    /// Resets all override UI state but preserves the shared defaults flag
-    /// so `checkForOverrideRequest()` can restart the flow on foreground return.
-    func dismissOverrideForBackground() {
-        resetOverrideState()
-        // Don't clear the shared defaults flag — foreground check will re-trigger
-    }
 
     // MARK: - TimerEngineDelegate
 
