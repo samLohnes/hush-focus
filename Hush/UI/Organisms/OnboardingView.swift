@@ -1,215 +1,374 @@
 import SwiftUI
 import UserNotifications
 
-/// Full-screen onboarding flow: tutorial pages → permissions → default profile.
+/// Full-screen onboarding — one continuous swipeable flow from story through permissions.
 struct OnboardingView: View {
     let blockingManager: any BlockingManaging
     let focusManager: any FocusManaging
     let dataManager: DataManager
     let onComplete: () -> Void
 
-    @State private var phase: Phase = .tutorial
     @State private var currentPage = 0
     @State private var screenTimeGranted = false
     @State private var showScreenTimeDenied = false
-    @State private var showFocusConfirmation = false
+    @State private var awaitingFocusReturn = false
     @State private var showCheckmark = false
+    @State private var isCompleting = false
 
-    private enum Phase {
-        case tutorial
-        case screenTimePermission
-        case focusSetup
-        case focusConfirmation
-        case completing
-    }
+    /// Total pages: 4 tutorial + 2 permission = 6
+    private let totalPages = 6
+
+    // Background tints that shift as you progress — neutral to sage
+    private let pageTints: [Color] = [
+        .clear,
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.02),
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.04),
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.06),
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.08),
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.10),
+    ]
 
     var body: some View {
         ZStack {
+            // Progressive background tint
             HushColors.background.ignoresSafeArea()
+            pageTints[min(currentPage, pageTints.count - 1)]
+                .ignoresSafeArea()
+                .animation(.easeInOut(duration: 0.5), value: currentPage)
 
-            VStack {
-                Spacer()
+            if isCompleting {
+                completingView
+            } else {
+                VStack(spacing: 0) {
+                    // Page content
+                    TabView(selection: $currentPage) {
+                        // Tutorial pages
+                        storyPage(
+                            icon: "timer",
+                            decorationIcon: "circle.dotted",
+                            title: "Focused intervals",
+                            text: "Work in timed blocks with breaks in between. Hush counts down — when time's up, you rest. Then go again.",
+                            pageNumber: 1
+                        ).tag(0)
 
-                switch phase {
-                case .tutorial:
-                    tutorialPhase
-                case .screenTimePermission:
-                    screenTimePhase
-                case .focusSetup:
-                    focusSetupPhase
-                case .focusConfirmation:
-                    focusConfirmationPhase
-                case .completing:
-                    completingPhase
+                        storyPage(
+                            icon: "lock.shield.fill",
+                            decorationIcon: "app.badge",
+                            title: "Real app blocking",
+                            text: "Choose which apps to lock during focus time. They're blocked at the system level — not just hidden, actually locked.",
+                            pageNumber: 2
+                        ).tag(1)
+
+                        storyPage(
+                            icon: "bell.slash.fill",
+                            decorationIcon: "moon.stars",
+                            title: "Silence everything",
+                            text: "Hush can activate Do Not Disturb automatically. No buzzing, no banners — just you and your work.",
+                            pageNumber: 3
+                        ).tag(2)
+
+                        storyPage(
+                            icon: "hand.raised.fill",
+                            decorationIcon: "chart.line.uptrend.xyaxis",
+                            title: "You stay in control",
+                            text: "Need to check something? You can override a block — but Hush makes you pause first. Your patterns are tracked so you can learn from them.",
+                            pageNumber: 4
+                        ).tag(3)
+
+                        // Permission pages — same visual language
+                        screenTimePage.tag(4)
+                        focusPage.tag(5)
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+
+                    // Custom page indicator + action button
+                    VStack(spacing: HushSpacing.xl) {
+                        pageIndicator
+
+                        actionButton
+                            .padding(.horizontal, HushSpacing.xl)
+                    }
+                    .padding(.bottom, HushSpacing.xxl)
                 }
-
-                Spacer()
             }
-            .animation(.easeInOut(duration: 0.3), value: phase)
 
             // Checkmark overlay
             if showCheckmark {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 80))
-                    .foregroundStyle(HushColors.sage)
-                    .transition(.scale.combined(with: .opacity))
+                checkmarkOverlay
             }
         }
         .interactiveDismissDisabled()
-    }
-
-    // MARK: - Phase 1: Tutorial
-
-    private var tutorialPhase: some View {
-        VStack(spacing: HushSpacing.xl) {
-            TabView(selection: $currentPage) {
-                tutorialPage(
-                    icon: "timer",
-                    title: "How Hush works",
-                    text: "Hush uses a focus timer to help you work in focused intervals with breaks in between. Set a work duration, and Hush counts down. When time's up, you take a break. Repeat."
-                ).tag(0)
-
-                tutorialPage(
-                    icon: "lock.shield",
-                    title: "Block distractions",
-                    text: "During focus time, Hush can block apps you choose — social media, games, whatever pulls you away. The apps are locked at the system level, not just hidden."
-                ).tag(1)
-
-                tutorialPage(
-                    icon: "bell.slash",
-                    title: "Silence notifications",
-                    text: "Hush can also turn on Do Not Disturb during your focus sessions, so notifications don't break your concentration. You control which sessions use this."
-                ).tag(2)
-
-                tutorialPage(
-                    icon: "hand.raised",
-                    title: "You're in control",
-                    text: "You can always override a block if you really need to — but Hush makes you pause and think first. Your override history is tracked so you can see your patterns over time."
-                ).tag(3)
-            }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-
-            if currentPage < 3 {
-                HushButton(label: "Next", variant: .secondary, fullWidth: true) {
-                    withAnimation { currentPage += 1 }
-                }
-                .padding(.horizontal, HushSpacing.xxl)
-            } else {
-                HushButton(label: "Get Started", variant: .primary, fullWidth: true) {
-                    phase = .screenTimePermission
-                }
-                .padding(.horizontal, HushSpacing.xxl)
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            if awaitingFocusReturn {
+                awaitingFocusReturn = false
             }
         }
     }
 
-    private func tutorialPage(icon: String, title: String, text: String) -> some View {
-        VStack(spacing: HushSpacing.lg) {
-            Image(systemName: icon)
-                .font(.system(size: 80))
-                .foregroundStyle(HushColors.sage)
+    // MARK: - Story Pages
 
-            Text(title)
-                .font(HushTypography.heading)
-                .foregroundStyle(HushColors.textPrimary)
+    private func storyPage(
+        icon: String,
+        decorationIcon: String,
+        title: String,
+        text: String,
+        pageNumber: Int
+    ) -> some View {
+        GeometryReader { geo in
+            VStack(spacing: HushSpacing.xl) {
+                Spacer()
 
-            Text(text)
-                .font(HushTypography.body)
-                .foregroundStyle(HushColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, HushSpacing.xxl)
+                // Visual composition — main icon with decoration
+                ZStack {
+                    // Soft background circle
+                    Circle()
+                        .fill(HushColors.sage.opacity(0.06))
+                        .frame(width: 180, height: 180)
+
+                    // Decoration icon — offset, smaller, faint
+                    Image(systemName: decorationIcon)
+                        .font(.system(size: 32, weight: .light))
+                        .foregroundStyle(HushColors.sage.opacity(0.2))
+                        .offset(x: 55, y: -55)
+
+                    // Main icon
+                    Image(systemName: icon)
+                        .font(.system(size: 52, weight: .light))
+                        .foregroundStyle(HushColors.sage)
+                }
+
+                VStack(spacing: HushSpacing.md) {
+                    Text(title)
+                        .font(.system(size: 26, weight: .semibold, design: .rounded))
+                        .foregroundStyle(HushColors.textPrimary)
+
+                    Text(text)
+                        .font(.system(size: 16, weight: .regular, design: .default))
+                        .foregroundStyle(HushColors.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(4)
+                        .padding(.horizontal, HushSpacing.xl)
+                }
+
+                Spacer()
+                Spacer()
+            }
+            .frame(width: geo.size.width)
         }
     }
 
-    // MARK: - Phase 2a: Screen Time Permission
+    // MARK: - Screen Time Permission Page
 
-    private var screenTimePhase: some View {
-        VStack(spacing: HushSpacing.xl) {
+    private var screenTimePage: some View {
+        GeometryReader { geo in
+            VStack(spacing: HushSpacing.xl) {
+                Spacer()
+
+                if showScreenTimeDenied {
+                    // Denied state
+                    ZStack {
+                        Circle()
+                            .fill(HushColors.textSecondary.opacity(0.06))
+                            .frame(width: 180, height: 180)
+                        Image(systemName: "lock.shield")
+                            .font(.system(size: 52, weight: .light))
+                            .foregroundStyle(HushColors.textSecondary.opacity(0.5))
+                    }
+
+                    VStack(spacing: HushSpacing.md) {
+                        Text("No problem")
+                            .font(.system(size: 26, weight: .semibold, design: .rounded))
+                            .foregroundStyle(HushColors.textPrimary)
+
+                        Text("You can use the timer without app blocking.\nEnable Screen Time later in Settings.")
+                            .font(.system(size: 16, weight: .regular))
+                            .foregroundStyle(HushColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                            .padding(.horizontal, HushSpacing.xl)
+                    }
+                } else {
+                    // Request state
+                    ZStack {
+                        Circle()
+                            .fill(HushColors.sage.opacity(0.06))
+                            .frame(width: 180, height: 180)
+                        Image(systemName: "lock.shield.fill")
+                            .font(.system(size: 52, weight: .light))
+                            .foregroundStyle(HushColors.sage)
+                    }
+
+                    VStack(spacing: HushSpacing.md) {
+                        Text("Enable app blocking")
+                            .font(.system(size: 26, weight: .semibold, design: .rounded))
+                            .foregroundStyle(HushColors.textPrimary)
+
+                        Text("Hush needs Screen Time access to lock apps during focus sessions. This stays on your device — nothing is shared.")
+                            .font(.system(size: 16, weight: .regular))
+                            .foregroundStyle(HushColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                            .padding(.horizontal, HushSpacing.xl)
+                    }
+                }
+
+                Spacer()
+                Spacer()
+            }
+            .frame(width: geo.size.width)
+        }
+    }
+
+    // MARK: - Focus Setup Page
+
+    private var focusPage: some View {
+        GeometryReader { geo in
+            VStack(spacing: HushSpacing.xl) {
+                Spacer()
+
+                if awaitingFocusReturn {
+                    // Returned from Settings — ask for confirmation
+                    ZStack {
+                        Circle()
+                            .fill(HushColors.sage.opacity(0.06))
+                            .frame(width: 180, height: 180)
+                        Image(systemName: "checkmark.bubble")
+                            .font(.system(size: 52, weight: .light))
+                            .foregroundStyle(HushColors.sage)
+                    }
+
+                    VStack(spacing: HushSpacing.md) {
+                        Text("Did you create it?")
+                            .font(.system(size: 26, weight: .semibold, design: .rounded))
+                            .foregroundStyle(HushColors.textPrimary)
+
+                        Text("If you created a Focus called \"Hush\" in Settings, tap confirm below.")
+                            .font(.system(size: 16, weight: .regular))
+                            .foregroundStyle(HushColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                            .padding(.horizontal, HushSpacing.xl)
+                    }
+                } else {
+                    // Initial setup instructions
+                    ZStack {
+                        Circle()
+                            .fill(HushColors.teal.opacity(0.06))
+                            .frame(width: 180, height: 180)
+                        Image(systemName: "bell.slash.fill")
+                            .font(.system(size: 52, weight: .light))
+                            .foregroundStyle(HushColors.teal)
+                    }
+
+                    VStack(spacing: HushSpacing.md) {
+                        Text("Silence notifications")
+                            .font(.system(size: 26, weight: .semibold, design: .rounded))
+                            .foregroundStyle(HushColors.textPrimary)
+
+                        Text("Create a Focus called \"Hush\" in your iPhone's Settings. This lets the app silence notifications automatically.")
+                            .font(.system(size: 16, weight: .regular))
+                            .foregroundStyle(HushColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                            .padding(.horizontal, HushSpacing.xl)
+                    }
+                }
+
+                Spacer()
+                Spacer()
+            }
+            .frame(width: geo.size.width)
+        }
+    }
+
+    // MARK: - Page Indicator
+
+    private var pageIndicator: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<totalPages, id: \.self) { index in
+                Capsule()
+                    .fill(index == currentPage ? HushColors.sage : HushColors.sage.opacity(0.2))
+                    .frame(width: index == currentPage ? 24 : 8, height: 8)
+                    .animation(.easeInOut(duration: 0.3), value: currentPage)
+            }
+        }
+    }
+
+    // MARK: - Action Button
+
+    @ViewBuilder
+    private var actionButton: some View {
+        switch currentPage {
+        case 0...2:
+            HushButton(label: "Next", variant: .secondary, fullWidth: true) {
+                withAnimation { currentPage += 1 }
+            }
+        case 3:
+            HushButton(label: "Get Started", variant: .primary, fullWidth: true) {
+                withAnimation { currentPage = 4 }
+            }
+        case 4:
             if showScreenTimeDenied {
-                deniedCard
+                HushButton(label: "Continue", variant: .secondary, fullWidth: true) {
+                    withAnimation { currentPage = 5 }
+                }
             } else {
-                PermissionRequestCard(
-                    iconName: "lock.shield.fill",
-                    title: "Screen Time Access",
-                    description: "To block apps during focus sessions, Hush needs Screen Time access. This lets Hush temporarily lock the apps you choose.",
-                    buttonLabel: "Allow Screen Time Access"
-                ) {
+                HushButton(label: "Allow Screen Time", variant: .primary, fullWidth: true) {
                     requestScreenTime()
                 }
             }
-        }
-    }
-
-    private var deniedCard: some View {
-        VStack(spacing: HushSpacing.xl) {
-            Image(systemName: "lock.shield")
-                .font(.system(size: 60))
-                .foregroundStyle(HushColors.textSecondary)
-
-            Text("No problem — you can use the timer without app blocking. You can enable this later in Settings.")
-                .font(HushTypography.body)
-                .foregroundStyle(HushColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, HushSpacing.xxl)
-
-            HushButton(label: "Continue", variant: .secondary, fullWidth: true) {
-                phase = .focusSetup
+        case 5:
+            if awaitingFocusReturn {
+                VStack(spacing: HushSpacing.md) {
+                    HushButton(label: "Yes, it's set up", variant: .primary, fullWidth: true) {
+                        var fm = focusManager
+                        fm.isSetUp = true
+                        showCheckmarkThenComplete()
+                    }
+                    HushButton(label: "Not yet", variant: .secondary, fullWidth: true) {
+                        completeOnboarding()
+                    }
+                }
+            } else {
+                VStack(spacing: HushSpacing.md) {
+                    HushButton(label: "Open Focus Settings", variant: .primary, fullWidth: true) {
+                        awaitingFocusReturn = true
+                        openFocusSettings()
+                    }
+                    HushButton(label: "Skip for now", variant: .secondary, fullWidth: true) {
+                        completeOnboarding()
+                    }
+                }
             }
-            .padding(.horizontal, HushSpacing.xxl)
+        default:
+            EmptyView()
         }
     }
 
-    // MARK: - Phase 2b: Focus Setup
+    // MARK: - Completing
 
-    private var focusSetupPhase: some View {
-        PermissionRequestCard(
-            iconName: "bell.slash.fill",
-            title: "Silence notifications",
-            description: "To silence notifications during focus sessions, create a Focus called 'Hush' in your iPhone's Settings. This lets Hush turn on Do Not Disturb automatically when you start a session.",
-            buttonLabel: "Open Focus Settings",
-            action: { openFocusSettings() },
-            secondaryButtonLabel: "Skip for now",
-            secondaryAction: { completeOnboarding() }
-        )
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-            if phase == .focusSetup {
-                phase = .focusConfirmation
-            }
+    private var completingView: some View {
+        VStack(spacing: HushSpacing.lg) {
+            Spacer()
+            ProgressView()
+                .tint(HushColors.sage)
+            Text("Setting things up...")
+                .font(HushTypography.caption)
+                .foregroundStyle(HushColors.textSecondary)
+            Spacer()
         }
     }
 
-    // MARK: - Phase 2c: Focus Confirmation
+    // MARK: - Checkmark Overlay
 
-    private var focusConfirmationPhase: some View {
-        VStack(spacing: HushSpacing.xl) {
-            Image(systemName: "bell.slash.fill")
-                .font(.system(size: 60))
+    private var checkmarkOverlay: some View {
+        ZStack {
+            Color.black.opacity(0.1).ignoresSafeArea()
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 80))
                 .foregroundStyle(HushColors.sage)
-
-            Text("Did you create the Hush Focus?")
-                .font(HushTypography.heading)
-                .foregroundStyle(HushColors.textPrimary)
-
-            VStack(spacing: HushSpacing.md) {
-                HushButton(label: "Yes, it's set up", variant: .primary, fullWidth: true) {
-                    var fm = focusManager
-                    fm.isSetUp = true
-                    showCheckmarkThenComplete()
-                }
-
-                HushButton(label: "Not yet", variant: .secondary, fullWidth: true) {
-                    completeOnboarding()
-                }
-            }
-            .padding(.horizontal, HushSpacing.xxl)
+                .transition(.scale.combined(with: .opacity))
         }
-    }
-
-    // MARK: - Phase 3: Completing
-
-    private var completingPhase: some View {
-        ProgressView()
-            .tint(HushColors.sage)
     }
 
     // MARK: - Actions
@@ -220,7 +379,7 @@ struct OnboardingView: View {
             screenTimeGranted = granted
             if granted {
                 showCheckmarkAnimation {
-                    phase = .focusSetup
+                    withAnimation { currentPage = 5 }
                 }
             } else {
                 showScreenTimeDenied = true
@@ -235,9 +394,7 @@ struct OnboardingView: View {
     }
 
     private func showCheckmarkThenComplete() {
-        showCheckmarkAnimation {
-            completeOnboarding()
-        }
+        showCheckmarkAnimation { completeOnboarding() }
     }
 
     private func showCheckmarkAnimation(then: @escaping () -> Void) {
@@ -246,21 +403,14 @@ struct OnboardingView: View {
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
             withAnimation { showCheckmark = false }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                then()
-            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { then() }
         }
     }
 
     private func completeOnboarding() {
-        phase = .completing
-
-        // Request notification permission now so the shield extension
-        // can send override bridge notifications later
+        isCompleting = true
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
-
         Task {
-            // Create default Classic profile
             let profile = try? await dataManager.createProfile(
                 name: "Classic",
                 workDurationSeconds: 1500,
