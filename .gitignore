@@ -35,5 +35,8 @@ Package.resolved
 .LSOverride
 ._*
 
-# XcodeGen
-# Keep project.yml tracked, but the generated project is tracked too
+# XcodeGen local overrides (contains developer-specific team ID)
+project.local.yml
+
+# Generated Xcode project (regenerate with: xcodegen generate)
+Hush.xcodeproj/

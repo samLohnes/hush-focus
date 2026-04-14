@@ -56,9 +56,10 @@ struct TimerView: View {
 
     private var idleView: some View {
         VStack(spacing: HushSpacing.lg) {
-            Spacer()
-
             profileSelector
+                .padding(.top, HushSpacing.xl)
+
+            Spacer()
 
             if let profile = activeProfile {
                 CircularTimer(
@@ -75,6 +76,7 @@ struct TimerView: View {
             HushButton(label: "Start Focus", variant: .primary, fullWidth: true) {
                 startSession()
             }
+            .padding(.bottom, HushSpacing.lg)
         }
     }
 
@@ -82,9 +84,10 @@ struct TimerView: View {
 
     private var activeWorkView: some View {
         VStack(spacing: HushSpacing.lg) {
-            Spacer()
-
             activeHeader
+                .padding(.top, HushSpacing.xl)
+
+            Spacer()
 
             CircularTimer(
                 remainingSeconds: coordinator.remainingSeconds,
@@ -102,6 +105,7 @@ struct TimerView: View {
             HushButton(label: "Stop Session", variant: .secondary) {
                 showStopConfirmation = true
             }
+            .padding(.bottom, HushSpacing.lg)
             .confirmationDialog(
                 "End this session early?",
                 isPresented: $showStopConfirmation,
@@ -121,9 +125,10 @@ struct TimerView: View {
 
     private var activeBreakView: some View {
         VStack(spacing: HushSpacing.lg) {
-            Spacer()
-
             activeHeader
+                .padding(.top, HushSpacing.xl)
+
+            Spacer()
 
             CircularTimer(
                 remainingSeconds: coordinator.remainingSeconds,
@@ -141,6 +146,7 @@ struct TimerView: View {
             HushButton(label: "Stop Session", variant: .secondary) {
                 showStopConfirmation = true
             }
+            .padding(.bottom, HushSpacing.lg)
             .confirmationDialog(
                 "End this session early?",
                 isPresented: $showStopConfirmation,
@@ -160,6 +166,9 @@ struct TimerView: View {
 
     private var completionView: some View {
         VStack(spacing: HushSpacing.lg) {
+            Spacer()
+                .frame(height: HushSpacing.xl)
+
             Spacer()
 
             VStack(spacing: HushSpacing.md) {
@@ -185,6 +194,7 @@ struct TimerView: View {
             HushButton(label: "Done", variant: .primary, fullWidth: true) {
                 HushHaptics.success()
             }
+            .padding(.bottom, HushSpacing.lg)
         }
     }
 

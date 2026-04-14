@@ -87,14 +87,17 @@ struct OnboardingView: View {
                 ).tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
-            .frame(height: 400)
 
-            if currentPage == 3 {
+            if currentPage < 3 {
+                HushButton(label: "Next", variant: .secondary, fullWidth: true) {
+                    withAnimation { currentPage += 1 }
+                }
+                .padding(.horizontal, HushSpacing.xxl)
+            } else {
                 HushButton(label: "Get Started", variant: .primary, fullWidth: true) {
                     phase = .screenTimePermission
                 }
                 .padding(.horizontal, HushSpacing.xxl)
-                .transition(.opacity)
             }
         }
     }

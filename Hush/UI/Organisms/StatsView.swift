@@ -128,7 +128,7 @@ struct StatsView: View {
     private var emptyState: some View {
         VStack(spacing: HushSpacing.md) {
             Spacer()
-                .frame(height: 80)
+                .frame(height: HushSpacing.xxl)
 
             Image(systemName: "clock.badge.checkmark")
                 .font(.system(size: 60))
@@ -138,8 +138,6 @@ struct StatsView: View {
                 .font(HushTypography.body)
                 .foregroundStyle(HushColors.textSecondary)
                 .multilineTextAlignment(.center)
-
-            Spacer()
         }
     }
 
