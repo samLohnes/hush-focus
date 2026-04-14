@@ -25,11 +25,12 @@ struct TimerView: View {
                 GeometryReader { geo in
                     ZStack {
                         // Timer pinned at 35% from top — stays fixed across all states
-                        VStack(spacing: HushSpacing.md) {
+                        VStack(spacing: HushSpacing.lg) {
                             timerSection
+                                .padding(.horizontal, HushSpacing.xl)
                             queueSection
                         }
-                        .position(x: geo.size.width / 2, y: geo.size.height * 0.38)
+                        .position(x: geo.size.width / 2, y: geo.size.height * 0.40)
 
                         // Top section
                         VStack {

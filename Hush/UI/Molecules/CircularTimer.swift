@@ -25,7 +25,8 @@ struct CircularTimer: View {
                 }
             }
         }
-        .frame(width: 260, height: 260)
+        .frame(maxWidth: 300, maxHeight: 300)
+        .aspectRatio(1, contentMode: .fit)
         .animation(.linear(duration: 1), value: remainingSeconds)
     }
 
