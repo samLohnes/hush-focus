@@ -49,8 +49,10 @@ struct OverrideFlowView: View {
         .animation(.easeInOut(duration: 0.4), value: coordinator.isOverrideCountdownActive)
         .interactiveDismissDisabled()
         .onChange(of: scenePhase) { _, newPhase in
-            if newPhase != .active, coordinator.isOverrideCountdownActive {
-                coordinator.resetOverrideCountdown()
+            if newPhase != .active, coordinator.isOverrideInProgress {
+                // Dismiss the flow but keep the shared defaults flag so it
+                // restarts fresh on foreground return
+                coordinator.dismissOverrideForBackground()
             }
         }
     }

@@ -4,6 +4,7 @@ import SwiftData
 /// Root view — shows onboarding on first launch, then the 3-tab layout.
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     @State private var coordinator: SessionCoordinator?
     @State private var hasCompletedOnboarding: Bool?
 
@@ -26,6 +27,11 @@ struct ContentView: View {
         .onAppear {
             if coordinator == nil {
                 setupCoordinator()
+            }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                coordinator?.handleForegroundTransition()
             }
         }
     }

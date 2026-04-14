@@ -124,6 +124,7 @@ final class SessionCoordinator: TimerEngineDelegate {
 
         if isSessionActive {
             engine.reconcile()
+
             checkForOverrideRequest()
         }
     }
@@ -203,13 +204,12 @@ final class SessionCoordinator: TimerEngineDelegate {
         clearOverrideFlag()
     }
 
-    /// Resets the override countdown (app backgrounded during delay).
-    func resetOverrideCountdown() {
-        overrideCountdownTimer?.cancel()
-        overrideCountdownTimer = nil
-        isOverrideCountdownActive = false
-        overrideCountdownRemaining = 0
-        // Keep isOverrideInProgress true so flow restarts on foreground
+    /// Dismisses the override flow when the app backgrounds.
+    /// Resets all override UI state but preserves the shared defaults flag
+    /// so `checkForOverrideRequest()` can restart the flow on foreground return.
+    func dismissOverrideForBackground() {
+        resetOverrideState()
+        // Don't clear the shared defaults flag — foreground check will re-trigger
     }
 
     // MARK: - TimerEngineDelegate
