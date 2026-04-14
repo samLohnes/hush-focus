@@ -19,7 +19,7 @@ struct HushCircleButton: View {
                 .background(HushColors.sage.opacity(enabled ? 0.12 : 0.04))
                 .clipShape(Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ScaleButtonStyle())
         .disabled(!enabled)
     }
 }
