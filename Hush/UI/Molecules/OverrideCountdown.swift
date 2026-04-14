@@ -1,28 +1,41 @@
 import SwiftUI
 
 /// Countdown display for the override delay phase.
-/// Composes a depleting ProgressArc + TimerDigits + messaging.
+/// Uses the same ring style as the main timer for visual continuity.
 struct OverrideCountdown: View {
-    /// Seconds remaining in the countdown.
     let remaining: Int
-    /// Total seconds the countdown started at.
     let total: Int
 
     var body: some View {
-        VStack(spacing: HushSpacing.lg) {
+        VStack(spacing: HushSpacing.xl) {
             ZStack {
+                // Outer glow ring — subtle warmth
+                Circle()
+                    .stroke(HushColors.coral.opacity(0.08), lineWidth: 24)
+
                 ProgressArc(
                     progress: progress,
-                    color: HushColors.coral.opacity(0.6),
-                    lineWidth: 8
+                    color: HushColors.coral.opacity(0.7),
+                    lineWidth: 10
                 )
 
-                TimerDigits(seconds: TimeInterval(remaining))
+                VStack(spacing: HushSpacing.xs) {
+                    Text("\(remaining)")
+                        .font(.system(size: 56, weight: .ultraLight, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(HushColors.textPrimary)
+                        .contentTransition(.numericText())
+
+                    Text("seconds")
+                        .font(HushTypography.caption)
+                        .foregroundStyle(HushColors.textSecondary)
+                }
             }
-            .frame(width: 180, height: 180)
+            .frame(maxWidth: 220, maxHeight: 220)
+            .aspectRatio(1, contentMode: .fit)
             .animation(.linear(duration: 1), value: remaining)
 
-            Text("Wait \(remaining) seconds to confirm\nyou want to break focus.")
+            Text("Take a moment before you decide.")
                 .font(HushTypography.body)
                 .foregroundStyle(HushColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -36,6 +49,8 @@ struct OverrideCountdown: View {
 }
 
 #Preview {
-    OverrideCountdown(remaining: 10, total: 15)
-        .padding()
+    ZStack {
+        HushColors.background.ignoresSafeArea()
+        OverrideCountdown(remaining: 10, total: 15)
+    }
 }
