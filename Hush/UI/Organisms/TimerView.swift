@@ -185,7 +185,7 @@ struct TimerView: View {
                     .foregroundStyle(HushColors.textSecondary)
             }
             .padding(HushSpacing.xl)
-            .background(Color(.systemBackground))
+            .background(HushColors.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
 

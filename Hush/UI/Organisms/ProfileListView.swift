@@ -69,6 +69,8 @@ struct ProfileListView: View {
                         }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(HushColors.background)
             .navigationTitle("Profiles")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

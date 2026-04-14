@@ -31,6 +31,8 @@ struct ProfileEditorSheet: View {
                 durationSection
                 appBlockingSection
             }
+            .scrollContentBackground(.hidden)
+            .background(HushColors.background)
             .navigationTitle(isEditing ? "Edit Profile" : "New Profile")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -14,6 +14,8 @@ struct SettingsSheet: View {
                 focusModeSection
                 overrideSection
             }
+            .scrollContentBackground(.hidden)
+            .background(HushColors.background)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

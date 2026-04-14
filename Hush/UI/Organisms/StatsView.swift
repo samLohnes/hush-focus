@@ -120,7 +120,7 @@ struct StatsView: View {
             }
         }
         .padding(HushSpacing.sm)
-        .background(Color(.systemBackground))
+        .background(HushColors.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
