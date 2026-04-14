@@ -35,6 +35,11 @@ struct TimerView: View {
         }
         .toast(isPresented: $showBlockingToast, message: "App blocking is off. Go to Profiles → ⚙️ to enable.")
         .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Go to Profiles → ⚙️ to enable.")
+        .sheet(isPresented: $showStopConfirmation) {
+            stopConfirmationSheet
+                .presentationDetents([.height(220)])
+                .presentationDragIndicator(.visible)
+        }
         .fullScreenCover(isPresented: .init(
             get: { coordinator.isOverrideInProgress },
             set: { if !$0 { coordinator.cancelOverride() } }
@@ -116,18 +121,6 @@ struct TimerView: View {
                 }
             }
             .padding(.bottom, HushSpacing.lg)
-            .confirmationDialog(
-                "End this session early?",
-                isPresented: $showStopConfirmation,
-                titleVisibility: .visible
-            ) {
-                Button("End Session", role: .destructive) {
-                    Task { await coordinator.stop() }
-                }
-                Button("Keep Going", role: .cancel) {}
-            } message: {
-                Text("Your progress will be saved.")
-            }
         }
     }
 
@@ -157,18 +150,6 @@ struct TimerView: View {
                 showStopConfirmation = true
             }
             .padding(.bottom, HushSpacing.lg)
-            .confirmationDialog(
-                "End this session early?",
-                isPresented: $showStopConfirmation,
-                titleVisibility: .visible
-            ) {
-                Button("End Session", role: .destructive) {
-                    Task { await coordinator.stop() }
-                }
-                Button("Keep Going", role: .cancel) {}
-            } message: {
-                Text("Your progress will be saved.")
-            }
         }
     }
 
@@ -216,11 +197,11 @@ struct TimerView: View {
         } label: {
             HStack(spacing: HushSpacing.xs) {
                 Text(activeProfile?.name ?? "No Profile")
-                    .font(HushTypography.title)
+                    .font(HushTypography.heading)
                 Image(systemName: "chevron.down")
                     .font(.caption)
             }
-            .foregroundStyle(.primary)
+            .foregroundStyle(HushColors.textPrimary)
         }
         .popover(isPresented: $showProfilePicker) {
             profileList
@@ -236,7 +217,7 @@ struct TimerView: View {
             } label: {
                 HStack {
                     Text(profile.name)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(HushColors.textPrimary)
                     Spacer()
                     if profile.id == activeProfileId {
                         Image(systemName: "checkmark")
@@ -246,6 +227,30 @@ struct TimerView: View {
             }
         }
         .frame(minWidth: 250, minHeight: 200)
+    }
+
+    private var stopConfirmationSheet: some View {
+        VStack(spacing: HushSpacing.lg) {
+            Text("End this session early?")
+                .font(HushTypography.heading)
+                .foregroundStyle(HushColors.textPrimary)
+
+            Text("Your progress will be saved.")
+                .font(HushTypography.body)
+                .foregroundStyle(HushColors.textSecondary)
+
+            VStack(spacing: HushSpacing.md) {
+                HushButton(label: "End Session", variant: .destructive, fullWidth: true) {
+                    showStopConfirmation = false
+                    Task { await coordinator.stop() }
+                }
+                HushButton(label: "Keep Going", variant: .primary, fullWidth: true) {
+                    showStopConfirmation = false
+                }
+            }
+        }
+        .padding(HushSpacing.xl)
+        .background(HushColors.background)
     }
 
     private var activeHeader: some View {
