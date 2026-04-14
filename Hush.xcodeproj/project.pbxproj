@@ -14,6 +14,7 @@
 		0E964FDBB145AF937AB5CD58 /* HushSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196F17B99A5B0C8411AF0921 /* HushSpacing.swift */; };
 		11B9EEAEFE1BD58321C5E07F /* OverrideFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324CF48009AB1E68C1EECBB7 /* OverrideFlowView.swift */; };
 		143E9B68C7E3E13D5C775E3D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74727578CB6E197B4A3BDA95 /* ContentView.swift */; };
+		1BB83556C52CAB273C96F5D1 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1608992EA0C00B6F31EF4D2C /* NotificationManager.swift */; };
 		1FBC3D44933BE1F567D7F994 /* BlockingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */; };
 		212BCFBBAD5CF65152F86883 /* FocusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315CA607E0BF8A0C109D423D /* FocusManager.swift */; };
 		2465415E4447274B587AB765 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */; };
@@ -65,6 +66,7 @@
 		96EFFAB2D6722D272503D31F /* HushButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F050402F5186AD15ECE5533 /* HushButton.swift */; };
 		9A09956A20FA909CD9791246 /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */; };
 		9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196F17B99A5B0C8411AF0921 /* HushSpacing.swift */; };
+		9C44AB02481D59217BA651FD /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1608992EA0C00B6F31EF4D2C /* NotificationManager.swift */; };
 		9F3D2362A11E53839CAA4730 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */; };
 		A1A39FC6409CDABE5A353B09 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */; };
 		A5AAF8DCBEE6BEFC0BB33B9C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421C7F3980A9168C9ED5054E /* StatsView.swift */; };
@@ -138,6 +140,7 @@
 		0BB62F50A07140D3661DB963 /* OverrideCountdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverrideCountdown.swift; sourceTree = "<group>"; };
 		0C0861D352DBF7B0703BC12C /* PermissionRequestCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionRequestCard.swift; sourceTree = "<group>"; };
 		0E39CD40EF360CE781ED0511 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		1608992EA0C00B6F31EF4D2C /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		196F17B99A5B0C8411AF0921 /* HushSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushSpacing.swift; sourceTree = "<group>"; };
 		1D1B08BB3FA88A4437C63DB5 /* HushApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushApp.swift; sourceTree = "<group>"; };
 		24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockingManager.swift; sourceTree = "<group>"; };
@@ -251,6 +254,7 @@
 				24331CBF6CAA8D25AA4C19AA /* BlockingManager.swift */,
 				7A7DDF2402F6079E3AEDC2D2 /* DataManager.swift */,
 				315CA607E0BF8A0C109D423D /* FocusManager.swift */,
+				1608992EA0C00B6F31EF4D2C /* NotificationManager.swift */,
 				68A6BF7123B35BD9D8110CE0 /* SessionCoordinator.swift */,
 				E80C1A0B4004517CD7F0E4EE /* TimerEngine.swift */,
 			);
@@ -556,6 +560,7 @@
 				9BBFE12BAE0FDDEE762D02C6 /* HushSpacing.swift in Sources */,
 				81AD89208161CAFADD31193A /* HushText.swift in Sources */,
 				8E04BDBE4319466E798D15C4 /* HushTypography.swift in Sources */,
+				1BB83556C52CAB273C96F5D1 /* NotificationManager.swift in Sources */,
 				7D8F676A480D3DCC2BA0566B /* OnboardingView.swift in Sources */,
 				BA34E5FF9D4BE9A5B88FF6FF /* OverrideCountdown.swift in Sources */,
 				C8A21EB4C59A5F83F374AF4C /* OverrideEvent.swift in Sources */,
@@ -600,6 +605,7 @@
 				0E964FDBB145AF937AB5CD58 /* HushSpacing.swift in Sources */,
 				262E05F47704C6BE12418A9B /* HushText.swift in Sources */,
 				93956AC5AB530F41FD56F591 /* HushTypography.swift in Sources */,
+				9C44AB02481D59217BA651FD /* NotificationManager.swift in Sources */,
 				E24D62AFA46B755E1402E8D8 /* OnboardingView.swift in Sources */,
 				2E947D5BA3DBE193673F4F0B /* OverrideCountdown.swift in Sources */,
 				F45BFDFA390C4B87F36FC46D /* OverrideEvent.swift in Sources */,

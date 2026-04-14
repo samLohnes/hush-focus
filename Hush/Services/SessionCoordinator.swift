@@ -33,6 +33,7 @@ final class SessionCoordinator: TimerEngineDelegate {
     let blockingManager: any BlockingManaging
     let focusManager: any FocusManaging
     let dataManager: DataManager
+    private let notificationManager: NotificationManager
     private let defaults: UserDefaults
 
     // MARK: - Internal State
@@ -42,6 +43,7 @@ final class SessionCoordinator: TimerEngineDelegate {
     private var overrideCountdownTimer: AnyCancellable?
     private var overrideDefaultsObserver: AnyCancellable?
     private var shieldsOverridden: Bool = false
+    private var hasRequestedNotificationPermission: Bool = false
 
     // MARK: - Init
 
@@ -50,12 +52,14 @@ final class SessionCoordinator: TimerEngineDelegate {
         blockingManager: any BlockingManaging,
         focusManager: any FocusManaging,
         dataManager: DataManager,
+        notificationManager: NotificationManager = NotificationManager(),
         defaults: UserDefaults = SharedKeys.sharedDefaults
     ) {
         self.engine = engine
         self.blockingManager = blockingManager
         self.focusManager = focusManager
         self.dataManager = dataManager
+        self.notificationManager = notificationManager
         self.defaults = defaults
 
         engine.delegate = self
@@ -86,7 +90,14 @@ final class SessionCoordinator: TimerEngineDelegate {
         // 3. Activate Focus (if set up)
         focusManager.activateFocus()
 
-        // 4. Start timer
+        // 4. Request notification permission on first session, schedule notifications
+        if !hasRequestedNotificationPermission {
+            notificationManager.requestPermissionIfNeeded()
+            hasRequestedNotificationPermission = true
+        }
+        notificationManager.scheduleSessionNotifications(for: profile)
+
+        // 5. Start timer
         engine.start(profile: profile)
 
         // 5. Update shared state
@@ -105,11 +116,37 @@ final class SessionCoordinator: TimerEngineDelegate {
         // Cleanup happens in the delegate callback (didStop)
     }
 
-    /// Called when the app returns to foreground. Checks for pending override requests
-    /// and reconciles the timer.
+    /// Called when the app returns to foreground. Reconciles timer, checks permissions,
+    /// cleans up orphaned shields, and checks for override requests.
     func handleForegroundTransition() {
-        engine.reconcile()
-        checkForOverrideRequest()
+        cleanupOrphanedShields()
+        checkPermissionRevocation()
+
+        if isSessionActive {
+            engine.reconcile()
+            checkForOverrideRequest()
+        }
+    }
+
+    /// Called on app launch to detect and handle sessions that were active when the
+    /// app was terminated or the device restarted.
+    func reconcileOnLaunch() async {
+        cleanupOrphanedShields()
+
+        guard defaults.bool(forKey: SharedKeys.isSessionActive) else { return }
+
+        // A session was active when the app was killed. Determine if it should still
+        // be running or if it has expired.
+        let endTimeRef = defaults.double(forKey: SharedKeys.currentIntervalEndTime)
+        guard endTimeRef > 0 else {
+            cleanupStaleSession()
+            return
+        }
+
+        // For simplicity, if the app was killed and relaunched, we clean up rather
+        // than attempting to reconstruct the full timer state. The DeviceActivityMonitor
+        // extension handled shields while we were gone.
+        cleanupStaleSession()
     }
 
     /// Called when the app receives the `hush://override` URL.
@@ -244,11 +281,12 @@ final class SessionCoordinator: TimerEngineDelegate {
 
     // MARK: - Private Helpers
 
-    /// Cleans up all session state: shields, DND, schedules, shared defaults.
+    /// Cleans up all session state: shields, DND, schedules, notifications, shared defaults.
     private func cleanupSession() {
         blockingManager.removeAllShields()
         blockingManager.unregisterAllSchedules()
         focusManager.deactivateFocus()
+        notificationManager.cancelAll()
 
         isSessionActive = false
         currentIntervalLabel = ""
@@ -359,6 +397,38 @@ final class SessionCoordinator: TimerEngineDelegate {
     private func getOverrideDelay() throws -> Int {
         // Default to 15 if we can't read settings
         return 15
+    }
+
+    // MARK: - Background & Edge Case Handling
+
+    /// Removes orphaned shields when no session is active.
+    /// Catches cases where cleanup failed or the app crashed mid-cleanup.
+    private func cleanupOrphanedShields() {
+        guard !isSessionActive,
+              !defaults.bool(forKey: SharedKeys.isSessionActive) else { return }
+        blockingManager.removeAllShields()
+        blockingManager.unregisterAllSchedules()
+    }
+
+    /// Cleans up a stale session from shared UserDefaults (app was killed, session expired).
+    private func cleanupStaleSession() {
+        blockingManager.removeAllShields()
+        blockingManager.unregisterAllSchedules()
+        focusManager.deactivateFocus()
+        defaults.set(false, forKey: SharedKeys.isSessionActive)
+        defaults.removeObject(forKey: SharedKeys.currentIntervalEndTime)
+        clearOverrideFlag()
+    }
+
+    /// Checks if Screen Time or Focus permissions were revoked while the app was backgrounded.
+    private func checkPermissionRevocation() {
+        guard isSessionActive else { return }
+
+        if !blockingManager.isAuthorized, shieldsOverridden == false {
+            // Permission was revoked — degrade gracefully, don't stop the session
+            blockingManager.removeAllShields()
+            blockingManager.unregisterAllSchedules()
+        }
     }
 
     /// Observes shared UserDefaults for override requests (in-process only).

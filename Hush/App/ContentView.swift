@@ -86,6 +86,9 @@ struct ContentView: View {
         // Check onboarding state
         let settings = try? UserSettings.fetchOrCreate(context: modelContext)
         hasCompletedOnboarding = settings?.hasCompletedOnboarding ?? false
+
+        // Reconcile any session that was active when the app was killed
+        Task { await coordinator?.reconcileOnLaunch() }
     }
 
     private func completeOnboarding() {
