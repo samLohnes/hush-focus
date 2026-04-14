@@ -19,7 +19,6 @@ struct ProfileEditorSheet: View {
     @State private var nameError: String?
     @State private var isSaving: Bool = false
     @State private var activitySelection = FamilyActivitySelection()
-    @State private var showAppPicker = false
 
     private var isEditing: Bool { existingProfile != nil }
 
@@ -97,20 +96,7 @@ struct ProfileEditorSheet: View {
     private var appBlockingSection: some View {
         Section("Apps to Block") {
             if blockingManager.isAuthorized {
-                Button {
-                    showAppPicker = true
-                } label: {
-                    HStack {
-                        Text("Select Apps")
-                        Spacer()
-                        Text(appSummary)
-                            .foregroundStyle(HushColors.textSecondary)
-                    }
-                }
-                .familyActivityPicker(
-                    isPresented: $showAppPicker,
-                    selection: $activitySelection
-                )
+                AppBlockPicker(selection: $activitySelection)
             } else {
                 Text("App blocking requires Screen Time permission")
                     .font(HushTypography.caption)
@@ -120,13 +106,6 @@ struct ProfileEditorSheet: View {
     }
 
     // MARK: - Helpers
-
-    private var appSummary: String {
-        let count = activitySelection.applicationTokens.count
-            + activitySelection.categoryTokens.count
-        if count == 0 { return "None" }
-        return "\(count) selected"
-    }
 
     private func populateFromExisting() {
         guard let profile = existingProfile else { return }

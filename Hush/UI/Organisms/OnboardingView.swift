@@ -257,6 +257,12 @@ struct OnboardingView: View {
                     .lineSpacing(4)
                     .padding(.horizontal, HushSpacing.xl)
 
+                Text("Important: Do not select Hush itself — this could prevent you from managing your sessions.")
+                    .font(HushTypography.caption)
+                    .foregroundStyle(HushColors.coral)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, HushSpacing.xl)
+
                 if appSelectionCount > 0 {
                     Text("\(appSelectionCount) app\(appSelectionCount == 1 ? "" : "s") selected")
                         .font(HushTypography.caption)
