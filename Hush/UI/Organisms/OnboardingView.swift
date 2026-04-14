@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 /// Full-screen onboarding flow: tutorial pages → permissions → default profile.
 struct OnboardingView: View {
@@ -253,6 +254,11 @@ struct OnboardingView: View {
 
     private func completeOnboarding() {
         phase = .completing
+
+        // Request notification permission now so the shield extension
+        // can send override bridge notifications later
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+
         Task {
             // Create default Classic profile
             let profile = try? await dataManager.createProfile(

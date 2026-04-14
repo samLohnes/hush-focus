@@ -104,7 +104,7 @@ targets:
       path: HushDeviceActivity/Info.plist
       properties:
         NSExtension:
-          NSExtensionPointIdentifier: com.apple.deviceactivitymonitor
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).HushDeviceActivityMonitor
     entitlements:
       path: HushDeviceActivity/HushDeviceActivity.entitlements
@@ -125,7 +125,7 @@ targets:
       path: HushShieldConfig/Info.plist
       properties:
         NSExtension:
-          NSExtensionPointIdentifier: com.apple.shieldconfiguration
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).HushShieldConfigProvider
     entitlements:
       path: HushShieldConfig/HushShieldConfig.entitlements
@@ -146,7 +146,7 @@ targets:
       path: HushShieldAction/Info.plist
       properties:
         NSExtension:
-          NSExtensionPointIdentifier: com.apple.shieldaction
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).HushShieldActionDelegate
     entitlements:
       path: HushShieldAction/HushShieldAction.entitlements

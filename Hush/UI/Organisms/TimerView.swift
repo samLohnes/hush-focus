@@ -102,8 +102,18 @@ struct TimerView: View {
 
             Spacer()
 
-            HushButton(label: "Stop Session", variant: .secondary) {
-                showStopConfirmation = true
+            VStack(spacing: HushSpacing.sm) {
+                Button {
+                    coordinator.beginOverrideFlow()
+                } label: {
+                    Text("Override Block")
+                        .font(HushTypography.caption)
+                        .foregroundStyle(HushColors.textSecondary.opacity(0.6))
+                }
+
+                HushButton(label: "Stop Session", variant: .secondary) {
+                    showStopConfirmation = true
+                }
             }
             .padding(.bottom, HushSpacing.lg)
             .confirmationDialog(
