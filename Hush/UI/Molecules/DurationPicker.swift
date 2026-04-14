@@ -19,25 +19,32 @@ struct DurationPicker: View {
 
             Spacer()
 
+            HushCircleButton(systemName: "minus", enabled: !isEditing && value > range.lowerBound) {
+                value = max(value - 1, range.lowerBound)
+            }
+
             if isEditing {
-                TextField("", text: $editText)
-                    .keyboardType(.numberPad)
-                    .multilineTextAlignment(.trailing)
-                    .font(HushTypography.body)
-                    .foregroundStyle(HushColors.sage)
-                    .monospacedDigit()
-                    .frame(width: 50)
-                    .focused($fieldFocused)
-                    .onAppear { fieldFocused = true }
+                HStack(spacing: 2) {
+                    TextField("", text: $editText)
+                        .keyboardType(.numberPad)
+                        .multilineTextAlignment(.trailing)
+                        .font(HushTypography.body)
+                        .foregroundStyle(HushColors.sage)
+                        .monospacedDigit()
+                        .frame(width: 40)
+                        .focused($fieldFocused)
+                        .onAppear { fieldFocused = true }
 
-                Text(unit)
-                    .font(HushTypography.body)
-                    .foregroundStyle(HushColors.textSecondary)
-            } else {
-                HushCircleButton(systemName: "minus", enabled: value > range.lowerBound) {
-                    value = max(value - 1, range.lowerBound)
+                    Text(unit)
+                        .font(HushTypography.body)
+                        .foregroundStyle(HushColors.textSecondary)
                 }
-
+                .frame(minWidth: 50)
+                .padding(.vertical, 4)
+                .padding(.horizontal, 8)
+                .background(HushColors.sage.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+            } else {
                 Button {
                     editText = "\(value)"
                     isEditing = true
@@ -53,10 +60,10 @@ struct DurationPicker: View {
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
+            }
 
-                HushCircleButton(systemName: "plus", enabled: value < range.upperBound) {
-                    value = min(value + 1, range.upperBound)
-                }
+            HushCircleButton(systemName: "plus", enabled: !isEditing && value < range.upperBound) {
+                value = min(value + 1, range.upperBound)
             }
         }
         .toolbar {
