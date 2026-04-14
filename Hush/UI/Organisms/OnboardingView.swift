@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import FamilyControls
 
 /// Full-screen onboarding — one continuous swipeable flow from story through permissions.
 struct OnboardingView: View {
@@ -14,9 +15,11 @@ struct OnboardingView: View {
     @State private var awaitingFocusReturn = false
     @State private var showCheckmark = false
     @State private var isCompleting = false
+    @State private var appSelection = FamilyActivitySelection()
+    @State private var showAppPicker = false
 
-    /// Total pages: 4 tutorial + 2 permission = 6
-    private let totalPages = 6
+    /// Total pages: 4 tutorial + 2 permission + 1 app selection = 7
+    private let totalPages = 7
 
     // Background tints that shift as you progress — neutral to sage
     private let pageTints: [Color] = [
@@ -26,6 +29,7 @@ struct OnboardingView: View {
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.06),
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.08),
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.10),
+        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.12),
     ]
 
     var body: some View {
@@ -77,7 +81,8 @@ struct OnboardingView: View {
 
                         // Permission pages — same visual language
                         screenTimePage.tag(4)
-                        focusPage.tag(5)
+                        appSelectionPage.tag(5)
+                        focusPage.tag(6)
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
 
@@ -225,6 +230,50 @@ struct OnboardingView: View {
         }
     }
 
+    // MARK: - App Selection Page
+
+    private var appSelectionPage: some View {
+        VStack(spacing: HushSpacing.xl) {
+            Spacer()
+
+            ZStack {
+                Circle()
+                    .fill(HushColors.sage.opacity(0.06))
+                    .frame(width: 180, height: 180)
+                Image(systemName: "app.badge.checkmark")
+                    .font(.system(size: 52, weight: .light))
+                    .foregroundStyle(HushColors.sage)
+            }
+
+            VStack(spacing: HushSpacing.md) {
+                Text("Choose apps to block")
+                    .font(.system(size: 26, weight: .semibold, design: .rounded))
+                    .foregroundStyle(HushColors.textPrimary)
+
+                Text("Select the apps you want Hush to block during focus sessions. You can change this anytime in Profiles.")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(HushColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, HushSpacing.xl)
+
+                if appSelectionCount > 0 {
+                    Text("\(appSelectionCount) app\(appSelectionCount == 1 ? "" : "s") selected")
+                        .font(HushTypography.caption)
+                        .foregroundStyle(HushColors.sage)
+                }
+            }
+
+            Spacer()
+            Spacer()
+        }
+        .familyActivityPicker(isPresented: $showAppPicker, selection: $appSelection)
+    }
+
+    private var appSelectionCount: Int {
+        appSelection.applicationTokens.count + appSelection.categoryTokens.count
+    }
+
     // MARK: - Page Indicator
 
     private var pageIndicator: some View {
@@ -252,9 +301,11 @@ struct OnboardingView: View {
                 withAnimation { currentPage = 4 }
             }
         case 4:
+            // Screen Time permission
             if showScreenTimeDenied {
                 HushButton(label: "Continue", variant: .secondary, fullWidth: true) {
-                    withAnimation { currentPage = 5 }
+                    // Skip app selection if denied, go to Focus setup
+                    withAnimation { currentPage = 6 }
                 }
             } else {
                 HushButton(label: "Allow Screen Time", variant: .primary, fullWidth: true) {
@@ -262,12 +313,23 @@ struct OnboardingView: View {
                 }
             }
         case 5:
+            // App selection (only reachable if Screen Time granted)
+            VStack(spacing: HushSpacing.md) {
+                HushButton(label: "Select Apps", variant: .primary, fullWidth: true) {
+                    showAppPicker = true
+                }
+                HushButton(label: appSelectionCount > 0 ? "Continue" : "Skip for now", variant: appSelectionCount > 0 ? .primary : .secondary, fullWidth: true) {
+                    withAnimation { currentPage = 6 }
+                }
+            }
+        case 6:
+            // Focus setup
             if awaitingFocusReturn {
                 VStack(spacing: HushSpacing.md) {
                     HushButton(label: "Yes, it's set up", variant: .primary, fullWidth: true) {
                         var fm = focusManager
                         fm.isSetUp = true
-                        showCheckmarkThenComplete()
+                        showCheckmarkAnimation { completeOnboarding() }
                     }
                     HushButton(label: "Not yet", variant: .secondary, fullWidth: true) {
                         completeOnboarding()
@@ -337,10 +399,6 @@ struct OnboardingView: View {
         UIApplication.shared.open(url)
     }
 
-    private func showCheckmarkThenComplete() {
-        showCheckmarkAnimation { completeOnboarding() }
-    }
-
     private func showCheckmarkAnimation(then: @escaping () -> Void) {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
             showCheckmark = true
@@ -354,13 +412,20 @@ struct OnboardingView: View {
     private func completeOnboarding() {
         isCompleting = true
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+
+        // Encode app selection if any apps were chosen
+        let blockedAppsData: Data? = appSelectionCount > 0
+            ? try? JSONEncoder().encode(appSelection)
+            : nil
+
         Task {
             let profile = try? await dataManager.createProfile(
                 name: "Classic",
                 workDurationSeconds: 1500,
                 shortBreakDurationSeconds: 300,
                 longBreakDurationSeconds: 900,
-                cyclesBeforeLongBreak: 4
+                cyclesBeforeLongBreak: 4,
+                blockedApps: blockedAppsData
             )
             if let profile {
                 try? await dataManager.setActiveProfile(id: profile.id)
