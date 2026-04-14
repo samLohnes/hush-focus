@@ -18,21 +18,38 @@ struct TimerView: View {
         ZStack {
             HushColors.background.ignoresSafeArea()
 
-            VStack(spacing: HushSpacing.lg) {
-                switch coordinator.currentTimerState {
-                case .idle:
-                    idleView
-                case .working:
-                    activeWorkView
-                case .shortBreak, .longBreak:
-                    activeBreakView
-                case .completed:
-                    completionView
+            if coordinator.currentTimerState == .completed {
+                completionView
+                    .padding(.horizontal, HushSpacing.md)
+            } else {
+                GeometryReader { geo in
+                    ZStack {
+                        // Timer pinned at 35% from top — stays fixed across all states
+                        VStack(spacing: HushSpacing.md) {
+                            timerSection
+                            queueSection
+                        }
+                        .position(x: geo.size.width / 2, y: geo.size.height * 0.38)
+
+                        // Top section
+                        VStack {
+                            topSection
+                                .padding(.top, HushSpacing.lg)
+                            Spacer()
+                        }
+
+                        // Bottom section
+                        VStack {
+                            Spacer()
+                            bottomSection
+                                .padding(.bottom, HushSpacing.lg)
+                        }
+                    }
                 }
+                .padding(.horizontal, HushSpacing.md)
             }
-            .padding(.horizontal, HushSpacing.md)
-            .animation(.easeInOut(duration: 0.3), value: coordinator.currentTimerState)
         }
+        .animation(.easeInOut(duration: 0.3), value: coordinator.currentTimerState)
         .toast(isPresented: $showBlockingToast, message: "App blocking is off. Go to Profiles → ⚙️ to enable.")
         .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Go to Profiles → ⚙️ to enable.")
         .sheet(isPresented: $showStopConfirmation) {
@@ -57,57 +74,71 @@ struct TimerView: View {
         }
     }
 
-    // MARK: - Idle State
+    // MARK: - Layout Sections
 
-    private var idleView: some View {
-        VStack(spacing: HushSpacing.lg) {
+    @ViewBuilder
+    private var topSection: some View {
+        switch coordinator.currentTimerState {
+        case .idle:
             profileSelector
-                .padding(.top, HushSpacing.xl)
+        default:
+            activeHeader
+        }
+    }
 
-            Spacer()
-
-            if let profile = activeProfile {
+    @ViewBuilder
+    private var timerSection: some View {
+        if let profile = activeProfile {
+            switch coordinator.currentTimerState {
+            case .idle:
                 CircularTimer(
                     remainingSeconds: TimeInterval(profile.workDurationSeconds),
                     totalSeconds: TimeInterval(profile.workDurationSeconds),
                     color: HushColors.ringIdle
                 )
-
-                cycleSummary(for: profile)
+            case .working:
+                CircularTimer(
+                    remainingSeconds: coordinator.remainingSeconds,
+                    totalSeconds: activeWorkDuration,
+                    color: HushColors.sage,
+                    intervalLabel: coordinator.currentIntervalLabel
+                )
+            case .shortBreak, .longBreak:
+                CircularTimer(
+                    remainingSeconds: coordinator.remainingSeconds,
+                    totalSeconds: activeBreakDuration,
+                    color: HushColors.teal,
+                    intervalLabel: coordinator.currentIntervalLabel
+                )
+            case .completed:
+                EmptyView()
             }
-
-            Spacer()
-
-            HushButton(label: "Start Focus", variant: .primary, fullWidth: true) {
-                startSession()
-            }
-            .padding(.bottom, HushSpacing.lg)
         }
     }
 
-    // MARK: - Active Work State
-
-    private var activeWorkView: some View {
-        VStack(spacing: HushSpacing.lg) {
-            activeHeader
-                .padding(.top, HushSpacing.xl)
-
-            Spacer()
-
-            CircularTimer(
-                remainingSeconds: coordinator.remainingSeconds,
-                totalSeconds: activeWorkDuration,
-                color: HushColors.sage,
-                intervalLabel: coordinator.currentIntervalLabel
+    @ViewBuilder
+    private var queueSection: some View {
+        if let profile = activeProfile {
+            IntervalQueue(
+                totalCycles: profile.cyclesBeforeLongBreak,
+                currentIndex: queueIndex
             )
+        }
+    }
 
-            Text("Stay focused. Your apps are blocked.")
-                .font(HushTypography.body)
-                .foregroundStyle(HushColors.textSecondary)
-
-            Spacer()
-
+    @ViewBuilder
+    private var bottomSection: some View {
+        switch coordinator.currentTimerState {
+        case .idle:
+            HushButton(label: "Start Focus", variant: .primary, fullWidth: true) {
+                startSession()
+            }
+        case .working:
             VStack(spacing: HushSpacing.sm) {
+                Text("Stay focused. Your apps are blocked.")
+                    .font(HushTypography.caption)
+                    .foregroundStyle(HushColors.textSecondary)
+
                 Button {
                     coordinator.beginOverrideFlow()
                 } label: {
@@ -120,36 +151,18 @@ struct TimerView: View {
                     showStopConfirmation = true
                 }
             }
-            .padding(.bottom, HushSpacing.lg)
-        }
-    }
+        case .shortBreak, .longBreak:
+            VStack(spacing: HushSpacing.sm) {
+                Text("Take a breather. Your apps are available.")
+                    .font(HushTypography.caption)
+                    .foregroundStyle(HushColors.textSecondary)
 
-    // MARK: - Active Break State
-
-    private var activeBreakView: some View {
-        VStack(spacing: HushSpacing.lg) {
-            activeHeader
-                .padding(.top, HushSpacing.xl)
-
-            Spacer()
-
-            CircularTimer(
-                remainingSeconds: coordinator.remainingSeconds,
-                totalSeconds: activeBreakDuration,
-                color: HushColors.teal,
-                intervalLabel: coordinator.currentIntervalLabel
-            )
-
-            Text("Take a breather. Your apps are available.")
-                .font(HushTypography.body)
-                .foregroundStyle(HushColors.textSecondary)
-
-            Spacer()
-
-            HushButton(label: "Stop Session", variant: .secondary) {
-                showStopConfirmation = true
+                HushButton(label: "Stop Session", variant: .secondary) {
+                    showStopConfirmation = true
+                }
             }
-            .padding(.bottom, HushSpacing.lg)
+        case .completed:
+            EmptyView()
         }
     }
 
@@ -259,18 +272,24 @@ struct TimerView: View {
             .foregroundStyle(HushColors.textSecondary)
     }
 
-    private func cycleSummary(for profile: TimerProfile) -> some View {
-        let work = profile.workDurationSeconds / 60
-        let shortBreak = profile.shortBreakDurationSeconds / 60
-        let longBreak = profile.longBreakDurationSeconds / 60
-        let cycles = profile.cyclesBeforeLongBreak
-        return Text("\(work) min work → \(shortBreak) min break → ×\(cycles) → \(longBreak) min long break")
-            .font(HushTypography.caption)
-            .foregroundStyle(HushColors.textSecondary)
-            .multilineTextAlignment(.center)
-    }
-
     // MARK: - Computed Properties
+
+    /// Maps the current timer state to a 0-based index in the interval queue.
+    /// Queue layout: [W1, SB, W2, SB, ..., W(n), LB] — each cycle has 2 entries.
+    private var queueIndex: Int? {
+        switch coordinator.currentTimerState {
+        case .idle, .completed:
+            return nil
+        case .working(let interval):
+            return (interval - 1) * 2
+        case .shortBreak:
+            let workInterval = coordinator.engine.currentIntervalNumber
+            return (workInterval - 1) * 2 + 1
+        case .longBreak:
+            guard let profile = activeProfile else { return nil }
+            return (profile.cyclesBeforeLongBreak - 1) * 2 + 1
+        }
+    }
 
     private var activeProfile: TimerProfile? {
         profiles.first { $0.id == activeProfileId } ?? profiles.first
