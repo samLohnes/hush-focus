@@ -35,6 +35,7 @@ struct StatsView: View {
             }
             .background(HushColors.background)
             .navigationTitle("Stats")
+            .navigationBarTitleDisplayMode(.inline)
         }
         .task(id: selectedRange) {
             await loadStats()

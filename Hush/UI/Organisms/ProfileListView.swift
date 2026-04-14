@@ -68,6 +68,7 @@ struct ProfileListView: View {
                 }
             }
             .navigationTitle("Profiles")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !isSessionActive {
                     ToolbarItem(placement: .primaryAction) {
