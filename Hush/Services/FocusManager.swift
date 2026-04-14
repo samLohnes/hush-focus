@@ -69,7 +69,7 @@ final class FocusManager: FocusManaging {
     /// Deep-links to Settings > Focus where the user can create a "Hush" Focus.
     @MainActor
     func openFocusSettings() {
-        guard let url = URL(string: "App-prefs:FOCUS") else { return }
+        guard let url = URL(string: "App-prefs:") else { return }
         UIApplication.shared.open(url)
     }
 }

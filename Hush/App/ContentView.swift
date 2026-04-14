@@ -22,7 +22,6 @@ struct ContentView: View {
             if let hasCompletedOnboarding, !hasCompletedOnboarding, let coordinator {
                 OnboardingView(
                     blockingManager: coordinator.blockingManager,
-                    focusManager: coordinator.focusManager,
                     dataManager: coordinator.dataManager
                 ) {
                     completeOnboarding()

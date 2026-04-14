@@ -5,21 +5,19 @@ import FamilyControls
 /// Full-screen onboarding — one continuous swipeable flow from story through permissions.
 struct OnboardingView: View {
     let blockingManager: any BlockingManaging
-    let focusManager: any FocusManaging
     let dataManager: DataManager
     let onComplete: () -> Void
 
     @State private var currentPage = 0
     @State private var screenTimeGranted = false
     @State private var showScreenTimeDenied = false
-    @State private var awaitingFocusReturn = false
     @State private var showCheckmark = false
     @State private var isCompleting = false
     @State private var appSelection = FamilyActivitySelection()
     @State private var showAppPicker = false
 
-    /// Total pages: 4 tutorial + 2 permission + 1 app selection = 7
-    private let totalPages = 7
+    /// Total pages: 4 tutorial + 1 permission + 1 app selection = 6
+    private let totalPages = 6
 
     // Background tints that shift as you progress — neutral to sage
     private let pageTints: [Color] = [
@@ -29,7 +27,6 @@ struct OnboardingView: View {
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.06),
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.08),
         Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.10),
-        Color(red: 0.45, green: 0.68, blue: 0.53).opacity(0.12),
     ]
 
     var body: some View {
@@ -82,7 +79,6 @@ struct OnboardingView: View {
                         // Permission pages — same visual language
                         screenTimePage.tag(4)
                         appSelectionPage.tag(5)
-                        focusPage.tag(6)
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
 
@@ -103,11 +99,6 @@ struct OnboardingView: View {
             }
         }
         .interactiveDismissDisabled()
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-            if awaitingFocusReturn {
-                awaitingFocusReturn = false
-            }
-        }
     }
 
     // MARK: - Story Pages
@@ -180,44 +171,6 @@ struct OnboardingView: View {
                 Text(denied
                      ? "You can use the timer without app blocking.\nEnable Screen Time later in Settings."
                      : "Hush needs Screen Time access to lock apps during focus sessions. This stays on your device — nothing is shared.")
-                    .font(.system(size: 16, weight: .regular))
-                    .foregroundStyle(HushColors.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .lineSpacing(4)
-                    .padding(.horizontal, HushSpacing.xl)
-            }
-
-            Spacer()
-            Spacer()
-        }
-    }
-
-    // MARK: - Focus Setup Page
-
-    private var focusPage: some View {
-        let returning = awaitingFocusReturn
-        let accent = returning ? HushColors.sage : HushColors.teal
-
-        return VStack(spacing: HushSpacing.xl) {
-            Spacer()
-
-            ZStack {
-                Circle()
-                    .fill(accent.opacity(0.06))
-                    .frame(width: 180, height: 180)
-                Image(systemName: returning ? "checkmark.bubble" : "bell.slash.fill")
-                    .font(.system(size: 52, weight: .light))
-                    .foregroundStyle(accent)
-            }
-
-            VStack(spacing: HushSpacing.md) {
-                Text(returning ? "Did you create it?" : "Silence notifications")
-                    .font(.system(size: 26, weight: .semibold, design: .rounded))
-                    .foregroundStyle(HushColors.textPrimary)
-
-                Text(returning
-                     ? "If you created a Focus called \"Hush\" in Settings, tap confirm below."
-                     : "Create a Focus called \"Hush\" in your iPhone's Settings. This lets the app silence notifications automatically.")
                     .font(.system(size: 16, weight: .regular))
                     .foregroundStyle(HushColors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -310,8 +263,7 @@ struct OnboardingView: View {
             // Screen Time permission
             if showScreenTimeDenied {
                 HushButton(label: "Continue", variant: .secondary, fullWidth: true) {
-                    // Skip app selection if denied, go to Focus setup
-                    withAnimation { currentPage = 6 }
+                    completeOnboarding()
                 }
             } else {
                 HushButton(label: "Allow Screen Time", variant: .primary, fullWidth: true) {
@@ -325,31 +277,7 @@ struct OnboardingView: View {
                     showAppPicker = true
                 }
                 HushButton(label: appSelectionCount > 0 ? "Continue" : "Skip for now", variant: appSelectionCount > 0 ? .primary : .secondary, fullWidth: true) {
-                    withAnimation { currentPage = 6 }
-                }
-            }
-        case 6:
-            // Focus setup
-            if awaitingFocusReturn {
-                VStack(spacing: HushSpacing.md) {
-                    HushButton(label: "Yes, it's set up", variant: .primary, fullWidth: true) {
-                        var fm = focusManager
-                        fm.isSetUp = true
-                        showCheckmarkAnimation { completeOnboarding() }
-                    }
-                    HushButton(label: "Not yet", variant: .secondary, fullWidth: true) {
-                        completeOnboarding()
-                    }
-                }
-            } else {
-                VStack(spacing: HushSpacing.md) {
-                    HushButton(label: "Open Focus Settings", variant: .primary, fullWidth: true) {
-                        awaitingFocusReturn = true
-                        openFocusSettings()
-                    }
-                    HushButton(label: "Skip for now", variant: .secondary, fullWidth: true) {
-                        completeOnboarding()
-                    }
+                    completeOnboarding()
                 }
             }
         default:
@@ -399,11 +327,6 @@ struct OnboardingView: View {
         }
     }
 
-    @MainActor
-    private func openFocusSettings() {
-        guard let url = URL(string: "App-prefs:FOCUS") else { return }
-        UIApplication.shared.open(url)
-    }
 
     private func showCheckmarkAnimation(then: @escaping () -> Void) {
         withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {

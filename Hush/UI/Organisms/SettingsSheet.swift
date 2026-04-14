@@ -155,7 +155,7 @@ struct SettingsSheet: View {
 
     @MainActor
     private func openFocusSettings() {
-        guard let url = URL(string: "App-prefs:FOCUS") else { return }
+        guard let url = URL(string: "App-prefs:") else { return }
         UIApplication.shared.open(url)
     }
 }
