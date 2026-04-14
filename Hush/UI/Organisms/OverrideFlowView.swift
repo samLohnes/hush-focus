@@ -36,12 +36,21 @@ struct OverrideFlowView: View {
 
                 Spacer()
 
-                // Subtle hint that this is a pause, not a dead end
                 if coordinator.isOverrideCountdownActive {
-                    Text("Navigating away will cancel the override.")
-                        .font(HushTypography.caption)
-                        .foregroundStyle(HushColors.textSecondary.opacity(0.4))
-                        .padding(.bottom, HushSpacing.xl)
+                    VStack(spacing: HushSpacing.md) {
+                        Button {
+                            coordinator.cancelOverride()
+                        } label: {
+                            Text("Cancel")
+                                .font(HushTypography.body)
+                                .foregroundStyle(HushColors.textSecondary)
+                        }
+
+                        Text("Navigating away will also cancel.")
+                            .font(HushTypography.caption)
+                            .foregroundStyle(HushColors.textSecondary.opacity(0.3))
+                    }
+                    .padding(.bottom, HushSpacing.xl)
                 }
             }
             .padding(.horizontal, HushSpacing.xl)
