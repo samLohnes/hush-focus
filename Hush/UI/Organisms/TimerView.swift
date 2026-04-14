@@ -108,9 +108,10 @@ struct TimerView: View {
                 }
                 .foregroundStyle(HushColors.textPrimary)
             }
-            .popover(isPresented: $showProfilePicker) {
-                profileList
-                    .presentationCompactAdaptation(.popover)
+            .sheet(isPresented: $showProfilePicker) {
+                profilePickerSheet
+                    .presentationDetents([.medium, .fraction(0.4)])
+                    .presentationDragIndicator(.visible)
             }
         }
     }
@@ -259,26 +260,65 @@ struct TimerView: View {
         .background(HushColors.background)
     }
 
-    // MARK: - Profile List
+    // MARK: - Profile Picker Sheet
 
-    private var profileList: some View {
-        List(profiles) { profile in
-            Button {
-                activeProfileId = profile.id
-                showProfilePicker = false
-            } label: {
-                HStack {
-                    Text(profile.name)
-                        .foregroundStyle(HushColors.textPrimary)
-                    Spacer()
-                    if profile.id == activeProfileId {
-                        Image(systemName: "checkmark")
-                            .foregroundStyle(HushColors.sage)
+    private var profilePickerSheet: some View {
+        VStack(spacing: 0) {
+            Text("Select Profile")
+                .font(HushTypography.heading)
+                .foregroundStyle(HushColors.textPrimary)
+                .padding(.top, HushSpacing.lg)
+                .padding(.bottom, HushSpacing.md)
+
+            ScrollView {
+                VStack(spacing: HushSpacing.sm) {
+                    ForEach(profiles) { profile in
+                        Button {
+                            activeProfileId = profile.id
+                            showProfilePicker = false
+                        } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(profile.name)
+                                        .font(HushTypography.body)
+                                        .foregroundStyle(HushColors.textPrimary)
+
+                                    let w = profile.workDurationSeconds / 60
+                                    let sb = profile.shortBreakDurationSeconds / 60
+                                    let c = profile.cyclesBeforeLongBreak
+                                    Text("\(w) min · \(sb) min break · \(c) cycles")
+                                        .font(HushTypography.caption)
+                                        .foregroundStyle(HushColors.textSecondary)
+                                }
+
+                                Spacer()
+
+                                if profile.id == activeProfileId {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundStyle(HushColors.sage)
+                                        .font(.system(size: 20))
+                                } else {
+                                    Circle()
+                                        .stroke(HushColors.textSecondary.opacity(0.3), lineWidth: 1.5)
+                                        .frame(width: 20, height: 20)
+                                }
+                            }
+                            .padding(.horizontal, HushSpacing.lg)
+                            .padding(.vertical, HushSpacing.md)
+                            .background(
+                                profile.id == activeProfileId
+                                    ? HushColors.sage.opacity(0.06)
+                                    : Color.clear
+                            )
+                            .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
+                        }
+                        .buttonStyle(ScaleButtonStyle())
                     }
                 }
+                .padding(.horizontal, HushSpacing.md)
             }
         }
-        .frame(minWidth: 250, minHeight: 200)
+        .background(HushColors.background)
     }
 
     // MARK: - Computed Properties
