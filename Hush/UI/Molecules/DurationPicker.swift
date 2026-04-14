@@ -1,23 +1,80 @@
 import SwiftUI
 
-/// Label + stepper for a single duration value.
+/// Label + stepper with tappable value for direct numeric input.
 struct DurationPicker: View {
     let label: String
     @Binding var value: Int
     var range: ClosedRange<Int> = 1...120
     var unit: String = "min"
 
+    @State private var isEditing = false
+    @State private var editText = ""
+    @FocusState private var fieldFocused: Bool
+
     var body: some View {
-        Stepper(value: $value, in: range) {
-            HStack {
-                Text(label)
+        HStack {
+            Text(label)
+                .font(HushTypography.body)
+                .foregroundStyle(HushColors.textPrimary)
+
+            Spacer()
+
+            if isEditing {
+                TextField("", text: $editText)
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.trailing)
                     .font(HushTypography.body)
-                Spacer()
-                Text("\(value) \(unit)")
+                    .foregroundStyle(HushColors.sage)
+                    .monospacedDigit()
+                    .frame(width: 50)
+                    .focused($fieldFocused)
+                    .onAppear { fieldFocused = true }
+
+                Text(unit)
                     .font(HushTypography.body)
                     .foregroundStyle(HushColors.textSecondary)
-                    .monospacedDigit()
+            } else {
+                Button {
+                    editText = "\(value)"
+                    isEditing = true
+                } label: {
+                    Text("\(value) \(unit)")
+                        .font(HushTypography.body)
+                        .foregroundStyle(HushColors.sage)
+                        .monospacedDigit()
+                        .padding(.vertical, 4)
+                        .padding(.horizontal, 8)
+                        .background(HushColors.sage.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                }
+                .buttonStyle(.plain)
+            }
+
+            // Stepper without label — just the +/- buttons
+            Stepper("", value: $value, in: range)
+                .labelsHidden()
+        }
+        .toolbar {
+            if isEditing {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") {
+                        commitEdit()
+                    }
+                    .font(HushTypography.button)
+                    .foregroundStyle(HushColors.sage)
+                }
             }
         }
+    }
+
+    private func commitEdit() {
+        if let parsed = Int(editText), range.contains(parsed) {
+            value = parsed
+        } else if let parsed = Int(editText) {
+            value = min(max(parsed, range.lowerBound), range.upperBound)
+        }
+        isEditing = false
+        fieldFocused = false
     }
 }
