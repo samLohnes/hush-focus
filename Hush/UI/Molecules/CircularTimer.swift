@@ -13,6 +13,7 @@ struct CircularTimer: View {
     var body: some View {
         ZStack {
             ProgressArc(progress: progress, color: color, lineWidth: 10)
+                .animation(.linear(duration: 1), value: progress)
 
             VStack(spacing: HushSpacing.xs) {
                 TimerDigits(seconds: remainingSeconds)
@@ -27,7 +28,6 @@ struct CircularTimer: View {
         .scaleEffect(pulseScale)
         .frame(maxWidth: 300, maxHeight: 300)
         .aspectRatio(1, contentMode: .fit)
-        .animation(.linear(duration: 1), value: remainingSeconds)
         .onChange(of: color.description) { _, _ in
             // Pulse on interval transition (color change)
             withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {

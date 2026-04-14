@@ -338,14 +338,16 @@ final class SessionCoordinator: TimerEngineDelegate {
             .autoconnect()
             .sink { [weak self] _ in
                 guard let self else { return }
-                if self.overrideCountdownRemaining > 1 {
+                if self.overrideCountdownRemaining > 0 {
                     self.overrideCountdownRemaining -= 1
-                } else {
-                    // Countdown finished — move to confirmation phase
+                }
+                if self.overrideCountdownRemaining == 0 {
+                    // Show 0 briefly, then transition to confirmation
                     self.overrideCountdownTimer?.cancel()
                     self.overrideCountdownTimer = nil
-                    self.isOverrideCountdownActive = false
-                    self.overrideCountdownRemaining = 0
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        self.isOverrideCountdownActive = false
+                    }
                 }
             }
     }
