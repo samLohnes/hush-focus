@@ -25,6 +25,46 @@ struct HushApp: App {
         } catch {
             fatalError("Failed to create SwiftData ModelContainer: \(error)")
         }
+
+        configureTabBarAppearance()
+    }
+
+    /// Configures the tab bar before any views are created.
+    private static func configureAppearance() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithDefaultBackground()
+        appearance.backgroundColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.11, green: 0.11, blue: 0.12, alpha: 1)
+                : UIColor(red: 0.98, green: 0.97, blue: 0.96, alpha: 1)
+        }
+
+        let sageColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.55, green: 0.78, blue: 0.60, alpha: 1)
+                : UIColor(red: 0.45, green: 0.68, blue: 0.53, alpha: 1)
+        }
+        let secondaryColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.63, green: 0.63, blue: 0.63, alpha: 1)
+                : UIColor(red: 0.42, green: 0.42, blue: 0.42, alpha: 1)
+        }
+
+        appearance.stackedLayoutAppearance.normal.iconColor = secondaryColor
+        appearance.stackedLayoutAppearance.normal.titleTextAttributes = [
+            .foregroundColor: secondaryColor
+        ]
+        appearance.stackedLayoutAppearance.selected.iconColor = sageColor
+        appearance.stackedLayoutAppearance.selected.titleTextAttributes = [
+            .foregroundColor: sageColor
+        ]
+
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
+
+    private func configureTabBarAppearance() {
+        Self.configureAppearance()
     }
 
     var body: some Scene {

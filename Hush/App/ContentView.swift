@@ -38,6 +38,7 @@ struct ContentView: View {
 
     private var mainTabView: some View {
         TabView {
+
             Group {
                 if let coordinator {
                     TimerView(coordinator: coordinator)
@@ -76,6 +77,7 @@ struct ContentView: View {
                 Label("Profiles", systemImage: "list.bullet")
             }
         }
+        .tint(HushColors.sage)
     }
 
     private func setupCoordinator() {
