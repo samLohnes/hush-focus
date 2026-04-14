@@ -14,6 +14,13 @@ struct TimerView: View {
     @State private var activeProfileId: UUID?
     @State private var hasShownToasts = false
 
+    private var isActive: Bool {
+        switch coordinator.currentTimerState {
+        case .working, .shortBreak, .longBreak: true
+        default: false
+        }
+    }
+
     var body: some View {
         ZStack {
             HushColors.background.ignoresSafeArea()
@@ -24,26 +31,30 @@ struct TimerView: View {
             } else {
                 GeometryReader { geo in
                     ZStack {
-                        // Timer pinned at 35% from top — stays fixed across all states
-                        VStack(spacing: HushSpacing.lg) {
+                        // Timer + queue — pinned to stable vertical center
+                        VStack(spacing: HushSpacing.xl) {
                             timerSection
                                 .padding(.horizontal, HushSpacing.xl)
                             queueSection
                         }
                         .position(x: geo.size.width / 2, y: geo.size.height * 0.40)
 
-                        // Top section
+                        // Profile name — top left, quiet
                         VStack {
-                            topSection
-                                .padding(.top, HushSpacing.lg)
+                            HStack {
+                                profileLabel
+                                    .padding(.top, HushSpacing.lg)
+                                    .padding(.leading, HushSpacing.xs)
+                                Spacer()
+                            }
                             Spacer()
                         }
 
-                        // Bottom section
+                        // Bottom actions — single line for active, full button for idle
                         VStack {
                             Spacer()
-                            bottomSection
-                                .padding(.bottom, HushSpacing.lg)
+                            bottomActions
+                                .padding(.bottom, HushSpacing.xl)
                         }
                     }
                 }
@@ -75,17 +86,36 @@ struct TimerView: View {
         }
     }
 
-    // MARK: - Layout Sections
+    // MARK: - Profile Label
 
     @ViewBuilder
-    private var topSection: some View {
-        switch coordinator.currentTimerState {
-        case .idle:
-            profileSelector
-        default:
-            activeHeader
+    private var profileLabel: some View {
+        if isActive {
+            // Dimmed, non-interactive during session
+            Text(activeProfile?.name ?? "")
+                .font(HushTypography.body)
+                .foregroundStyle(HushColors.textSecondary.opacity(0.6))
+        } else {
+            // Tappable selector in idle
+            Button {
+                showProfilePicker = true
+            } label: {
+                HStack(spacing: HushSpacing.xs) {
+                    Text(activeProfile?.name ?? "No Profile")
+                        .font(HushTypography.body)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 10, weight: .medium))
+                }
+                .foregroundStyle(HushColors.textPrimary)
+            }
+            .popover(isPresented: $showProfilePicker) {
+                profileList
+                    .presentationCompactAdaptation(.popover)
+            }
         }
     }
+
+    // MARK: - Timer
 
     @ViewBuilder
     private var timerSection: some View {
@@ -117,6 +147,8 @@ struct TimerView: View {
         }
     }
 
+    // MARK: - Interval Queue
+
     @ViewBuilder
     private var queueSection: some View {
         if let profile = activeProfile {
@@ -127,58 +159,56 @@ struct TimerView: View {
         }
     }
 
+    // MARK: - Bottom Actions
+
     @ViewBuilder
-    private var bottomSection: some View {
+    private var bottomActions: some View {
         switch coordinator.currentTimerState {
         case .idle:
             HushButton(label: "Start Focus", variant: .primary, fullWidth: true) {
                 startSession()
             }
         case .working:
-            VStack(spacing: HushSpacing.sm) {
-                Text("Stay focused. Your apps are blocked.")
-                    .font(HushTypography.caption)
-                    .foregroundStyle(HushColors.textSecondary)
+            HStack(spacing: HushSpacing.xl) {
+                Button {
+                    showStopConfirmation = true
+                } label: {
+                    Text("Stop")
+                        .font(HushTypography.body)
+                        .foregroundStyle(HushColors.textSecondary)
+                }
 
                 Button {
                     coordinator.beginOverrideFlow()
                 } label: {
-                    Text("Override Block")
+                    Text("Override")
                         .font(HushTypography.caption)
-                        .foregroundStyle(HushColors.textSecondary.opacity(0.6))
-                }
-
-                HushButton(label: "Stop Session", variant: .secondary) {
-                    showStopConfirmation = true
+                        .foregroundStyle(HushColors.textSecondary.opacity(0.4))
                 }
             }
         case .shortBreak, .longBreak:
-            VStack(spacing: HushSpacing.sm) {
-                Text("Take a breather. Your apps are available.")
-                    .font(HushTypography.caption)
+            Button {
+                showStopConfirmation = true
+            } label: {
+                Text("Stop")
+                    .font(HushTypography.body)
                     .foregroundStyle(HushColors.textSecondary)
-
-                HushButton(label: "Stop Session", variant: .secondary) {
-                    showStopConfirmation = true
-                }
             }
         case .completed:
             EmptyView()
         }
     }
 
-    // MARK: - Completion State
+    // MARK: - Completion
 
     private var completionView: some View {
         VStack(spacing: HushSpacing.lg) {
-            Spacer()
-                .frame(height: HushSpacing.xl)
-
             Spacer()
 
             VStack(spacing: HushSpacing.md) {
                 Text("Session Complete!")
                     .font(HushTypography.title)
+                    .foregroundStyle(HushColors.textPrimary)
 
                 let totalMinutes = coordinator.engine.elapsedWorkSeconds / 60
                 Text("You focused for \(totalMinutes) minutes.")
@@ -191,8 +221,8 @@ struct TimerView: View {
             }
             .padding(HushSpacing.xl)
             .background(HushColors.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .shadow(color: .black.opacity(0.05), radius: 8, y: 4)
+            .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
+            .shadow(color: HushColors.shadow, radius: 8, y: 4)
 
             Spacer()
 
@@ -203,45 +233,7 @@ struct TimerView: View {
         }
     }
 
-    // MARK: - Subviews
-
-    private var profileSelector: some View {
-        Button {
-            showProfilePicker = true
-        } label: {
-            HStack(spacing: HushSpacing.xs) {
-                Text(activeProfile?.name ?? "No Profile")
-                    .font(HushTypography.heading)
-                Image(systemName: "chevron.down")
-                    .font(.caption)
-            }
-            .foregroundStyle(HushColors.textPrimary)
-        }
-        .popover(isPresented: $showProfilePicker) {
-            profileList
-                .presentationCompactAdaptation(.popover)
-        }
-    }
-
-    private var profileList: some View {
-        List(profiles) { profile in
-            Button {
-                activeProfileId = profile.id
-                showProfilePicker = false
-            } label: {
-                HStack {
-                    Text(profile.name)
-                        .foregroundStyle(HushColors.textPrimary)
-                    Spacer()
-                    if profile.id == activeProfileId {
-                        Image(systemName: "checkmark")
-                            .foregroundStyle(HushColors.sage)
-                    }
-                }
-            }
-        }
-        .frame(minWidth: 250, minHeight: 200)
-    }
+    // MARK: - Stop Confirmation
 
     private var stopConfirmationSheet: some View {
         VStack(spacing: HushSpacing.lg) {
@@ -267,16 +259,30 @@ struct TimerView: View {
         .background(HushColors.background)
     }
 
-    private var activeHeader: some View {
-        Text(activeProfile?.name ?? "")
-            .font(HushTypography.body)
-            .foregroundStyle(HushColors.textSecondary)
+    // MARK: - Profile List
+
+    private var profileList: some View {
+        List(profiles) { profile in
+            Button {
+                activeProfileId = profile.id
+                showProfilePicker = false
+            } label: {
+                HStack {
+                    Text(profile.name)
+                        .foregroundStyle(HushColors.textPrimary)
+                    Spacer()
+                    if profile.id == activeProfileId {
+                        Image(systemName: "checkmark")
+                            .foregroundStyle(HushColors.sage)
+                    }
+                }
+            }
+        }
+        .frame(minWidth: 250, minHeight: 200)
     }
 
     // MARK: - Computed Properties
 
-    /// Maps the current timer state to a 0-based index in the interval queue.
-    /// Queue layout: [W1, SB, W2, SB, ..., W(n), LB] — each cycle has 2 entries.
     private var queueIndex: Int? {
         switch coordinator.currentTimerState {
         case .idle, .completed:
@@ -324,16 +330,12 @@ struct TimerView: View {
         hasShownToasts = true
 
         if !coordinator.blockingManager.isAuthorized {
-            withAnimation {
-                showBlockingToast = true
-            }
+            withAnimation { showBlockingToast = true }
         }
         if !coordinator.focusManager.isSetUp {
             let delay: TimeInterval = showBlockingToast ? 4 : 0
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                withAnimation {
-                    showFocusToast = true
-                }
+                withAnimation { showFocusToast = true }
             }
         }
     }
