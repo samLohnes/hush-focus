@@ -140,10 +140,9 @@ final class TimerEngine {
         let remaining = intervalDuration - elapsed
 
         if remaining <= 0 {
-            // Interval should have ended while backgrounded
             finishCurrentInterval()
         } else {
-            remainingSeconds = remaining
+            remainingSeconds = round(remaining)
         }
     }
 
@@ -152,15 +151,12 @@ final class TimerEngine {
     /// Advances the timer by one tick. Called by the Combine timer or directly in tests.
     func tick() {
         guard currentState != .idle, currentState != .completed,
-              let startTime = intervalStartTime else { return }
+              intervalStartTime != nil else { return }
 
-        let elapsed = timeProvider.now().timeIntervalSince(startTime)
-        let remaining = intervalDuration - elapsed
-
-        if remaining <= 0 {
+        if remainingSeconds <= 1 {
             finishCurrentInterval()
         } else {
-            remainingSeconds = remaining
+            remainingSeconds -= 1
         }
     }
 
