@@ -48,7 +48,7 @@ struct OnboardingView: View {
                             decorationIcon: "circle.dotted",
                             title: "Focused intervals",
                             text: "Work in timed blocks with breaks in between. Hush counts down — when time's up, you rest. Then go again.",
-                            pageNumber: 1
+
                         ).tag(0)
 
                         storyPage(
@@ -56,7 +56,7 @@ struct OnboardingView: View {
                             decorationIcon: "app.badge",
                             title: "Real app blocking",
                             text: "Choose which apps to lock during focus time. They're blocked at the system level — not just hidden, actually locked.",
-                            pageNumber: 2
+
                         ).tag(1)
 
                         storyPage(
@@ -64,7 +64,7 @@ struct OnboardingView: View {
                             decorationIcon: "moon.stars",
                             title: "Silence everything",
                             text: "Hush can activate Do Not Disturb automatically. No buzzing, no banners — just you and your work.",
-                            pageNumber: 3
+
                         ).tag(2)
 
                         storyPage(
@@ -72,7 +72,7 @@ struct OnboardingView: View {
                             decorationIcon: "chart.line.uptrend.xyaxis",
                             title: "You stay in control",
                             text: "Need to check something? You can override a block — but Hush makes you pause first. Your patterns are tracked so you can learn from them.",
-                            pageNumber: 4
+
                         ).tag(3)
 
                         // Permission pages — same visual language
@@ -111,173 +111,117 @@ struct OnboardingView: View {
         icon: String,
         decorationIcon: String,
         title: String,
-        text: String,
-        pageNumber: Int
+        text: String
     ) -> some View {
-        GeometryReader { geo in
-            VStack(spacing: HushSpacing.xl) {
-                Spacer()
+        VStack(spacing: HushSpacing.xl) {
+            Spacer()
 
-                // Visual composition — main icon with decoration
-                ZStack {
-                    // Soft background circle
-                    Circle()
-                        .fill(HushColors.sage.opacity(0.06))
-                        .frame(width: 180, height: 180)
+            ZStack {
+                Circle()
+                    .fill(HushColors.sage.opacity(0.06))
+                    .frame(width: 180, height: 180)
 
-                    // Decoration icon — offset, smaller, faint
-                    Image(systemName: decorationIcon)
-                        .font(.system(size: 32, weight: .light))
-                        .foregroundStyle(HushColors.sage.opacity(0.2))
-                        .offset(x: 55, y: -55)
+                Image(systemName: decorationIcon)
+                    .font(.system(size: 32, weight: .light))
+                    .foregroundStyle(HushColors.sage.opacity(0.2))
+                    .offset(x: 55, y: -55)
 
-                    // Main icon
-                    Image(systemName: icon)
-                        .font(.system(size: 52, weight: .light))
-                        .foregroundStyle(HushColors.sage)
-                }
-
-                VStack(spacing: HushSpacing.md) {
-                    Text(title)
-                        .font(.system(size: 26, weight: .semibold, design: .rounded))
-                        .foregroundStyle(HushColors.textPrimary)
-
-                    Text(text)
-                        .font(.system(size: 16, weight: .regular, design: .default))
-                        .foregroundStyle(HushColors.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(4)
-                        .padding(.horizontal, HushSpacing.xl)
-                }
-
-                Spacer()
-                Spacer()
+                Image(systemName: icon)
+                    .font(.system(size: 52, weight: .light))
+                    .foregroundStyle(HushColors.sage)
             }
-            .frame(width: geo.size.width)
+
+            VStack(spacing: HushSpacing.md) {
+                Text(title)
+                    .font(.system(size: 26, weight: .semibold, design: .rounded))
+                    .foregroundStyle(HushColors.textPrimary)
+
+                Text(text)
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(HushColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, HushSpacing.xl)
+            }
+
+            Spacer()
+            Spacer()
         }
     }
 
     // MARK: - Screen Time Permission Page
 
     private var screenTimePage: some View {
-        GeometryReader { geo in
-            VStack(spacing: HushSpacing.xl) {
-                Spacer()
+        let denied = showScreenTimeDenied
+        let accent = denied ? HushColors.textSecondary : HushColors.sage
 
-                if showScreenTimeDenied {
-                    // Denied state
-                    ZStack {
-                        Circle()
-                            .fill(HushColors.textSecondary.opacity(0.06))
-                            .frame(width: 180, height: 180)
-                        Image(systemName: "lock.shield")
-                            .font(.system(size: 52, weight: .light))
-                            .foregroundStyle(HushColors.textSecondary.opacity(0.5))
-                    }
+        return VStack(spacing: HushSpacing.xl) {
+            Spacer()
 
-                    VStack(spacing: HushSpacing.md) {
-                        Text("No problem")
-                            .font(.system(size: 26, weight: .semibold, design: .rounded))
-                            .foregroundStyle(HushColors.textPrimary)
-
-                        Text("You can use the timer without app blocking.\nEnable Screen Time later in Settings.")
-                            .font(.system(size: 16, weight: .regular))
-                            .foregroundStyle(HushColors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                            .padding(.horizontal, HushSpacing.xl)
-                    }
-                } else {
-                    // Request state
-                    ZStack {
-                        Circle()
-                            .fill(HushColors.sage.opacity(0.06))
-                            .frame(width: 180, height: 180)
-                        Image(systemName: "lock.shield.fill")
-                            .font(.system(size: 52, weight: .light))
-                            .foregroundStyle(HushColors.sage)
-                    }
-
-                    VStack(spacing: HushSpacing.md) {
-                        Text("Enable app blocking")
-                            .font(.system(size: 26, weight: .semibold, design: .rounded))
-                            .foregroundStyle(HushColors.textPrimary)
-
-                        Text("Hush needs Screen Time access to lock apps during focus sessions. This stays on your device — nothing is shared.")
-                            .font(.system(size: 16, weight: .regular))
-                            .foregroundStyle(HushColors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                            .padding(.horizontal, HushSpacing.xl)
-                    }
-                }
-
-                Spacer()
-                Spacer()
+            ZStack {
+                Circle()
+                    .fill(accent.opacity(0.06))
+                    .frame(width: 180, height: 180)
+                Image(systemName: denied ? "lock.shield" : "lock.shield.fill")
+                    .font(.system(size: 52, weight: .light))
+                    .foregroundStyle(denied ? accent.opacity(0.5) : accent)
             }
-            .frame(width: geo.size.width)
+
+            VStack(spacing: HushSpacing.md) {
+                Text(denied ? "No problem" : "Enable app blocking")
+                    .font(.system(size: 26, weight: .semibold, design: .rounded))
+                    .foregroundStyle(HushColors.textPrimary)
+
+                Text(denied
+                     ? "You can use the timer without app blocking.\nEnable Screen Time later in Settings."
+                     : "Hush needs Screen Time access to lock apps during focus sessions. This stays on your device — nothing is shared.")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(HushColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, HushSpacing.xl)
+            }
+
+            Spacer()
+            Spacer()
         }
     }
 
     // MARK: - Focus Setup Page
 
     private var focusPage: some View {
-        GeometryReader { geo in
-            VStack(spacing: HushSpacing.xl) {
-                Spacer()
+        let returning = awaitingFocusReturn
+        let accent = returning ? HushColors.sage : HushColors.teal
 
-                if awaitingFocusReturn {
-                    // Returned from Settings — ask for confirmation
-                    ZStack {
-                        Circle()
-                            .fill(HushColors.sage.opacity(0.06))
-                            .frame(width: 180, height: 180)
-                        Image(systemName: "checkmark.bubble")
-                            .font(.system(size: 52, weight: .light))
-                            .foregroundStyle(HushColors.sage)
-                    }
+        return VStack(spacing: HushSpacing.xl) {
+            Spacer()
 
-                    VStack(spacing: HushSpacing.md) {
-                        Text("Did you create it?")
-                            .font(.system(size: 26, weight: .semibold, design: .rounded))
-                            .foregroundStyle(HushColors.textPrimary)
-
-                        Text("If you created a Focus called \"Hush\" in Settings, tap confirm below.")
-                            .font(.system(size: 16, weight: .regular))
-                            .foregroundStyle(HushColors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                            .padding(.horizontal, HushSpacing.xl)
-                    }
-                } else {
-                    // Initial setup instructions
-                    ZStack {
-                        Circle()
-                            .fill(HushColors.teal.opacity(0.06))
-                            .frame(width: 180, height: 180)
-                        Image(systemName: "bell.slash.fill")
-                            .font(.system(size: 52, weight: .light))
-                            .foregroundStyle(HushColors.teal)
-                    }
-
-                    VStack(spacing: HushSpacing.md) {
-                        Text("Silence notifications")
-                            .font(.system(size: 26, weight: .semibold, design: .rounded))
-                            .foregroundStyle(HushColors.textPrimary)
-
-                        Text("Create a Focus called \"Hush\" in your iPhone's Settings. This lets the app silence notifications automatically.")
-                            .font(.system(size: 16, weight: .regular))
-                            .foregroundStyle(HushColors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                            .padding(.horizontal, HushSpacing.xl)
-                    }
-                }
-
-                Spacer()
-                Spacer()
+            ZStack {
+                Circle()
+                    .fill(accent.opacity(0.06))
+                    .frame(width: 180, height: 180)
+                Image(systemName: returning ? "checkmark.bubble" : "bell.slash.fill")
+                    .font(.system(size: 52, weight: .light))
+                    .foregroundStyle(accent)
             }
-            .frame(width: geo.size.width)
+
+            VStack(spacing: HushSpacing.md) {
+                Text(returning ? "Did you create it?" : "Silence notifications")
+                    .font(.system(size: 26, weight: .semibold, design: .rounded))
+                    .foregroundStyle(HushColors.textPrimary)
+
+                Text(returning
+                     ? "If you created a Focus called \"Hush\" in Settings, tap confirm below."
+                     : "Create a Focus called \"Hush\" in your iPhone's Settings. This lets the app silence notifications automatically.")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(HushColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, HushSpacing.xl)
+            }
+
+            Spacer()
+            Spacer()
         }
     }
 
