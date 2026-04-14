@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Label + stepper with tappable value for direct numeric input.
+/// Label + custom +/- buttons with tappable value for direct numeric input.
 struct DurationPicker: View {
     let label: String
     @Binding var value: Int
@@ -34,6 +34,10 @@ struct DurationPicker: View {
                     .font(HushTypography.body)
                     .foregroundStyle(HushColors.textSecondary)
             } else {
+                HushCircleButton(systemName: "minus", enabled: value > range.lowerBound) {
+                    value = max(value - 1, range.lowerBound)
+                }
+
                 Button {
                     editText = "\(value)"
                     isEditing = true
@@ -42,27 +46,26 @@ struct DurationPicker: View {
                         .font(HushTypography.body)
                         .foregroundStyle(HushColors.sage)
                         .monospacedDigit()
+                        .frame(minWidth: 50)
                         .padding(.vertical, 4)
                         .padding(.horizontal, 8)
                         .background(HushColors.sage.opacity(0.08))
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
-            }
 
-            // Stepper without label — just the +/- buttons
-            Stepper("", value: $value, in: range)
-                .labelsHidden()
+                HushCircleButton(systemName: "plus", enabled: value < range.upperBound) {
+                    value = min(value + 1, range.upperBound)
+                }
+            }
         }
         .toolbar {
             if isEditing {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done") {
-                        commitEdit()
-                    }
-                    .font(HushTypography.button)
-                    .foregroundStyle(HushColors.sage)
+                    Button("Done") { commitEdit() }
+                        .font(HushTypography.button)
+                        .foregroundStyle(HushColors.sage)
                 }
             }
         }
