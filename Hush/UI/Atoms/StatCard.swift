@@ -1,36 +1,55 @@
 import SwiftUI
 
-/// A single metric card with a label and value.
+/// A single metric card with icon, label, value, and subtle accent tint.
 struct StatCard: View {
-    /// Caption-style label (e.g., "Total Focus Time").
     let label: String
-    /// Display value (e.g., "3h 45m").
     let value: String
-    /// Optional accent color for the value text.
+    var icon: String = "chart.bar"
     var accentColor: Color?
 
+    private var tint: Color { accentColor ?? HushColors.sage }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: HushSpacing.xs) {
+        VStack(alignment: .leading, spacing: HushSpacing.sm) {
+            HStack {
+                Image(systemName: icon)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(tint.opacity(0.7))
+                Spacer()
+            }
+
+            Text(value)
+                .font(.system(size: 24, weight: .semibold, design: .rounded))
+                .foregroundStyle(accentColor ?? HushColors.textPrimary)
+
             Text(label)
                 .font(HushTypography.caption)
                 .foregroundStyle(HushColors.textSecondary)
-
-            Text(value)
-                .font(HushTypography.title)
-                .foregroundStyle(accentColor ?? HushColors.textPrimary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(HushSpacing.md)
-        .background(HushColors.cardBackground)
+        .padding(HushSpacing.lg)
+        .background(
+            ZStack {
+                HushColors.cardBackground
+                // Subtle accent gradient in the corner
+                LinearGradient(
+                    colors: [tint.opacity(0.06), .clear],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
+        )
         .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
-        .shadow(color: HushColors.shadow, radius: 4, y: 2)
+        .shadow(color: HushColors.shadow, radius: 6, y: 3)
     }
 }
 
 #Preview {
-    HStack {
-        StatCard(label: "Total Focus Time", value: "3h 45m")
-        StatCard(label: "Overrides", value: "5", accentColor: HushColors.coral)
+    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        StatCard(label: "Total Focus Time", value: "3h 45m", icon: "clock.fill")
+        StatCard(label: "Sessions", value: "12", icon: "checkmark.circle")
+        StatCard(label: "Overrides", value: "5", icon: "exclamationmark.triangle", accentColor: HushColors.coral)
+        StatCard(label: "Override Rate", value: "15%", icon: "percent")
     }
     .padding()
     .background(HushColors.background)

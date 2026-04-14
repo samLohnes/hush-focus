@@ -62,13 +62,37 @@ struct StatsView: View {
                 x: .value("Day", item.date, unit: .day),
                 y: .value("Minutes", item.focusMinutes)
             )
-            .foregroundStyle(HushColors.sage)
-            .cornerRadius(4)
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [HushColors.sage, HushColors.sage.opacity(0.6)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 4))
         }
         .chartXSelection(value: $selectedDate)
-        .chartYAxisLabel("minutes")
+        .chartYAxis {
+            AxisMarks(position: .leading) { _ in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [4]))
+                    .foregroundStyle(HushColors.textSecondary.opacity(0.2))
+                AxisValueLabel()
+                    .font(HushTypography.caption)
+                    .foregroundStyle(HushColors.textSecondary)
+            }
+        }
+        .chartXAxis {
+            AxisMarks { _ in
+                AxisValueLabel()
+                    .font(HushTypography.caption)
+                    .foregroundStyle(HushColors.textSecondary)
+            }
+        }
         .frame(height: 200)
-        .padding(.vertical, HushSpacing.sm)
+        .padding(HushSpacing.lg)
+        .background(HushColors.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
+        .shadow(color: HushColors.shadow, radius: 4, y: 2)
         .onChange(of: selectedDate) { _, newDate in
             guard let date = newDate else {
                 selectedSessions = []
@@ -93,35 +117,61 @@ struct StatsView: View {
     }
 
     private func sessionRow(_ session: FocusSession) -> some View {
-        HStack {
-            Text(session.startedAt, style: .time)
-                .font(HushTypography.body)
+        HStack(spacing: 0) {
+            // Timeline left border
+            RoundedRectangle(cornerRadius: 2)
+                .fill(sessionBorderColor(session))
+                .frame(width: 4)
+                .padding(.vertical, HushSpacing.xs)
 
-            Text(session.profileName)
-                .font(HushTypography.caption)
-                .foregroundStyle(HushColors.textSecondary)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(session.startedAt, style: .time)
+                        .font(HushTypography.body)
+                        .foregroundStyle(HushColors.textPrimary)
 
-            Spacer()
+                    Text(session.profileName)
+                        .font(HushTypography.caption)
+                        .foregroundStyle(HushColors.textSecondary)
+                }
 
-            if session.wasCompletedFully {
-                Text("Complete")
-                    .font(HushTypography.caption)
-                    .foregroundStyle(HushColors.sage)
-            } else {
-                Text("\(session.completedWorkIntervals)/\(session.totalWorkIntervals)")
-                    .font(HushTypography.caption)
-                    .foregroundStyle(HushColors.textSecondary)
+                Spacer()
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    if session.wasCompletedFully {
+                        Text("Complete")
+                            .font(HushTypography.caption)
+                            .foregroundStyle(HushColors.sage)
+                    } else {
+                        Text("\(session.completedWorkIntervals)/\(session.totalWorkIntervals)")
+                            .font(HushTypography.caption)
+                            .foregroundStyle(HushColors.textSecondary)
+                    }
+
+                    if !session.overrideEvents.isEmpty {
+                        HStack(spacing: 4) {
+                            Circle()
+                                .fill(HushColors.coral)
+                                .frame(width: 6, height: 6)
+                            Text("\(session.overrideEvents.count) override\(session.overrideEvents.count == 1 ? "" : "s")")
+                                .font(.system(size: 11, weight: .regular, design: .rounded))
+                                .foregroundStyle(HushColors.coral)
+                        }
+                    }
+                }
             }
-
-            if !session.overrideEvents.isEmpty {
-                Circle()
-                    .fill(HushColors.coral)
-                    .frame(width: 8, height: 8)
-            }
+            .padding(.horizontal, HushSpacing.md)
+            .padding(.vertical, HushSpacing.sm)
         }
-        .padding(HushSpacing.sm)
         .background(HushColors.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .clipShape(RoundedRectangle(cornerRadius: HushSpacing.cardRadius))
+        .shadow(color: HushColors.shadow, radius: 2, y: 1)
+    }
+
+    private func sessionBorderColor(_ session: FocusSession) -> Color {
+        if !session.overrideEvents.isEmpty { return HushColors.coral }
+        if session.wasCompletedFully { return HushColors.sage }
+        return HushColors.textSecondary.opacity(0.3)
     }
 
     // MARK: - Empty State

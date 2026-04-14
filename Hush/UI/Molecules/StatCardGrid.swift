@@ -11,14 +11,27 @@ struct StatCardGrid: View {
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: 12) {
-            StatCard(label: "Total Focus Time", value: formattedFocusTime)
-            StatCard(label: "Sessions Completed", value: "\(stats.sessionsCompleted)")
+            StatCard(
+                label: "Focus Time",
+                value: formattedFocusTime,
+                icon: "clock.fill"
+            )
+            StatCard(
+                label: "Completed",
+                value: "\(stats.sessionsCompleted)",
+                icon: "checkmark.circle"
+            )
             StatCard(
                 label: "Overrides",
                 value: "\(stats.overrideCount)",
+                icon: "arrow.uturn.backward",
                 accentColor: stats.overrideCount > 0 ? HushColors.coral : nil
             )
-            StatCard(label: "Override Rate", value: formattedOverrideRate)
+            StatCard(
+                label: "Override Rate",
+                value: formattedOverrideRate,
+                icon: "percent"
+            )
         }
     }
 
