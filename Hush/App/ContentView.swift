@@ -75,7 +75,6 @@ struct ContentView: View {
                     ProfileListView(
                         dataManager: coordinator.dataManager,
                         blockingManager: coordinator.blockingManager,
-                        focusManager: coordinator.focusManager,
                         isSessionActive: coordinator.isSessionActive
                     )
                 } else {

@@ -6,7 +6,6 @@ struct ProfileListView: View {
     @Environment(\.modelContext) private var modelContext
     let dataManager: DataManager
     let blockingManager: any BlockingManaging
-    let focusManager: any FocusManaging
     var isSessionActive: Bool = false
 
     @Query(sort: \TimerProfile.createdAt) private var profiles: [TimerProfile]
@@ -106,8 +105,7 @@ struct ProfileListView: View {
             }
             .sheet(isPresented: $showSettings) {
                 SettingsSheet(
-                    blockingManager: blockingManager,
-                    focusManager: focusManager
+                    blockingManager: blockingManager
                 )
             }
             .alert("Delete \(deleteTarget?.name ?? "")?", isPresented: $showDeleteConfirm) {

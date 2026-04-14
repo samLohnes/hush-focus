@@ -4,7 +4,6 @@ import SwiftUI
 struct SettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     let blockingManager: any BlockingManaging
-    var focusManager: any FocusManaging
     @State private var overrideDelay: Int = 15
     @AppStorage("appearanceMode") private var appearanceMode: Int = 0 // 0=system, 1=light, 2=dark
 
@@ -13,7 +12,6 @@ struct SettingsSheet: View {
             List {
                 appearanceSection
                 screenTimeSection
-                focusModeSection
                 overrideSection
             }
             .scrollContentBackground(.hidden)
@@ -73,44 +71,6 @@ struct SettingsSheet: View {
         }
     }
 
-    // MARK: - Focus Mode
-
-    private var focusModeSection: some View {
-        Section {
-            HStack {
-                Label("Do Not Disturb", systemImage: "bell.slash.fill")
-                Spacer()
-                statusBadge(enabled: focusManager.isSetUp)
-            }
-
-            if focusManager.isSetUp {
-                Text("Hush Focus is set up. Notifications will be silenced during sessions.")
-                    .font(HushTypography.caption)
-                    .foregroundStyle(HushColors.textSecondary)
-            } else {
-                Text("Create a Focus called \"Hush\" in iOS Settings to silence notifications during sessions.")
-                    .font(HushTypography.caption)
-                    .foregroundStyle(HushColors.textSecondary)
-
-                Button {
-                    openFocusSettings()
-                } label: {
-                    Label("Open Focus Settings", systemImage: "bell.slash")
-                }
-
-                Button {
-                    var fm = focusManager
-                    fm.isSetUp = true
-                } label: {
-                    Text("I've set it up")
-                        .font(HushTypography.caption)
-                }
-            }
-        } header: {
-            Text("Focus Mode")
-        }
-    }
-
     // MARK: - Override Delay
 
     private var overrideSection: some View {
@@ -153,9 +113,4 @@ struct SettingsSheet: View {
         UIApplication.shared.open(url)
     }
 
-    @MainActor
-    private func openFocusSettings() {
-        guard let url = URL(string: "App-prefs:") else { return }
-        UIApplication.shared.open(url)
-    }
 }
