@@ -22,23 +22,50 @@ class HushShieldConfigProvider: ShieldConfigurationDataSource {
     }
 
     private func customShield() -> ShieldConfiguration {
-        ShieldConfiguration(
+        // Adaptive colors matching HushColors palette
+        let bgColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.11, green: 0.11, blue: 0.12, alpha: 1)
+                : UIColor(red: 0.98, green: 0.97, blue: 0.96, alpha: 1)
+        }
+        let titleColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.94, green: 0.94, blue: 0.94, alpha: 1)
+                : UIColor(red: 0.18, green: 0.18, blue: 0.18, alpha: 1)
+        }
+        let subtitleColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.63, green: 0.63, blue: 0.63, alpha: 1)
+                : UIColor(red: 0.42, green: 0.42, blue: 0.42, alpha: 1)
+        }
+        let sageColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.55, green: 0.78, blue: 0.60, alpha: 1)
+                : UIColor(red: 0.45, green: 0.68, blue: 0.53, alpha: 1)
+        }
+        let coralColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(red: 0.82, green: 0.50, blue: 0.42, alpha: 1)
+                : UIColor(red: 0.88, green: 0.48, blue: 0.37, alpha: 1)
+        }
+
+        return ShieldConfiguration(
             backgroundBlurStyle: .systemThickMaterial,
-            backgroundColor: UIColor(red: 0.96, green: 0.97, blue: 0.95, alpha: 1.0),
-            icon: UIImage(systemName: "moon.fill"),
+            backgroundColor: bgColor,
+            icon: UIImage(systemName: "timer"),
             title: ShieldConfiguration.Label(
                 text: "This app is blocked during your focus session.",
-                color: UIColor(red: 0.2, green: 0.25, blue: 0.2, alpha: 1.0)
+                color: titleColor
             ),
             subtitle: ShieldConfiguration.Label(
                 text: "Stay focused — you've got this.",
-                color: .secondaryLabel
+                color: subtitleColor
             ),
             primaryButtonLabel: ShieldConfiguration.Label(text: "Go Back", color: .white),
-            primaryButtonBackgroundColor: UIColor(red: 0.45, green: 0.68, blue: 0.53, alpha: 1.0),
+            primaryButtonBackgroundColor: sageColor,
             secondaryButtonLabel: ShieldConfiguration.Label(
-                text: "Override → Open Hush",
-                color: UIColor(red: 0.85, green: 0.5, blue: 0.45, alpha: 1.0)
+                text: "Request Override",
+                color: coralColor
             )
         )
     }
