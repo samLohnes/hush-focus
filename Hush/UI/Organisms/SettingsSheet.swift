@@ -6,10 +6,12 @@ struct SettingsSheet: View {
     let blockingManager: any BlockingManaging
     var focusManager: any FocusManaging
     @State private var overrideDelay: Int = 15
+    @AppStorage("appearanceMode") private var appearanceMode: Int = 0 // 0=system, 1=light, 2=dark
 
     var body: some View {
         NavigationStack {
             List {
+                appearanceSection
                 screenTimeSection
                 focusModeSection
                 overrideSection
@@ -23,6 +25,21 @@ struct SettingsSheet: View {
                     Button("Done") { dismiss() }
                 }
             }
+        }
+    }
+
+    // MARK: - Appearance
+
+    private var appearanceSection: some View {
+        Section {
+            Picker("Appearance", selection: $appearanceMode) {
+                Text("System").tag(0)
+                Text("Light").tag(1)
+                Text("Dark").tag(2)
+            }
+            .pickerStyle(.segmented)
+        } header: {
+            Text("Appearance")
         }
     }
 

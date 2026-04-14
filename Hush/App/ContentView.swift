@@ -7,6 +7,15 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var coordinator: SessionCoordinator?
     @State private var hasCompletedOnboarding: Bool?
+    @AppStorage("appearanceMode") private var appearanceMode: Int = 0
+
+    private var colorScheme: ColorScheme? {
+        switch appearanceMode {
+        case 1: .light
+        case 2: .dark
+        default: nil
+        }
+    }
 
     var body: some View {
         Group {
@@ -34,6 +43,7 @@ struct ContentView: View {
                 coordinator?.handleForegroundTransition()
             }
         }
+        .preferredColorScheme(colorScheme)
     }
 
     private var mainTabView: some View {
