@@ -6,6 +6,7 @@ struct ProfileListView: View {
     @Environment(\.modelContext) private var modelContext
     let dataManager: DataManager
     let blockingManager: any BlockingManaging
+    let focusManager: any FocusManaging
     var isSessionActive: Bool = false
 
     @Query(sort: \TimerProfile.createdAt) private var profiles: [TimerProfile]
@@ -16,6 +17,7 @@ struct ProfileListView: View {
     @State private var showDeleteConfirm = false
     @State private var showDeleteError = false
     @State private var deleteErrorMessage = ""
+    @State private var showSettings = false
 
     var body: some View {
         NavigationStack {
@@ -70,6 +72,13 @@ struct ProfileListView: View {
             .navigationTitle("Profiles")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gear")
+                    }
+                }
                 if !isSessionActive {
                     ToolbarItem(placement: .primaryAction) {
                         Button {
@@ -91,6 +100,12 @@ struct ProfileListView: View {
                     dataManager: dataManager,
                     blockingManager: blockingManager,
                     existingProfile: profile
+                )
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsSheet(
+                    blockingManager: blockingManager,
+                    focusManager: focusManager
                 )
             }
             .alert("Delete \(deleteTarget?.name ?? "")?", isPresented: $showDeleteConfirm) {

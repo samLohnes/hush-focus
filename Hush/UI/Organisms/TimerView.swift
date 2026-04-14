@@ -33,8 +33,8 @@ struct TimerView: View {
             .padding(.horizontal, HushSpacing.md)
             .animation(.easeInOut(duration: 0.3), value: coordinator.currentTimerState)
         }
-        .toast(isPresented: $showBlockingToast, message: "App blocking is off. Enable in Settings.")
-        .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Enable in Settings.")
+        .toast(isPresented: $showBlockingToast, message: "App blocking is off. Go to Profiles → ⚙️ to enable.")
+        .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Go to Profiles → ⚙️ to enable.")
         .fullScreenCover(isPresented: .init(
             get: { coordinator.isOverrideInProgress },
             set: { if !$0 { coordinator.cancelOverride() } }
