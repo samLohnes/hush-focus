@@ -81,6 +81,7 @@ final class TimerEngine {
     private var intervalStartTime: Date?
     private var intervalDuration: TimeInterval = 0
     private var completedWorkIntervals: Int = 0
+    private var tickCount: Int = 0
     private var timerCancellable: AnyCancellable?
 
     // MARK: - Init
@@ -151,11 +152,24 @@ final class TimerEngine {
     /// Advances the timer by one tick. Called by the Combine timer or directly in tests.
     func tick() {
         guard currentState != .idle, currentState != .completed,
-              intervalStartTime != nil else { return }
+              let startTime = intervalStartTime else { return }
 
-        if remainingSeconds <= 1 {
-            finishCurrentInterval()
+        tickCount += 1
+
+        // Every 30 ticks, correct against wall-clock to prevent drift
+        if tickCount % 30 == 0 {
+            let elapsed = timeProvider.now().timeIntervalSince(startTime)
+            let remaining = intervalDuration - elapsed
+            if remaining <= 0 {
+                finishCurrentInterval()
+                return
+            }
+            remainingSeconds = round(remaining)
         } else {
+            if remainingSeconds <= 1 {
+                finishCurrentInterval()
+                return
+            }
             remainingSeconds -= 1
         }
     }
@@ -182,6 +196,7 @@ final class TimerEngine {
 
         remainingSeconds = intervalDuration
         intervalStartTime = timeProvider.now()
+        tickCount = 0
 
         startTimer()
         delegate?.timerEngine(self, didStartInterval: type)
@@ -264,6 +279,7 @@ final class TimerEngine {
         totalIntervals = 0
         elapsedWorkSeconds = 0
         completedWorkIntervals = 0
+        tickCount = 0
         currentIntervalOverridden = false
         intervalStartTime = nil
         intervalDuration = 0

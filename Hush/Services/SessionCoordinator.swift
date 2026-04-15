@@ -243,11 +243,9 @@ final class SessionCoordinator: TimerEngineDelegate {
 
         switch type {
         case .work:
-            // Unlock apps for break
             blockingManager.removeAllShields()
-            try? Task { try await dataManager.completeInterval(sessionId: sessionId) }
+            Task { try? await dataManager.completeInterval(sessionId: sessionId) }
         case .shortBreak, .longBreak:
-            // Re-block apps for work
             if let profile = activeProfile, blockingManager.isAuthorized {
                 blockingManager.applyShields(for: profile)
             }
@@ -256,24 +254,26 @@ final class SessionCoordinator: TimerEngineDelegate {
 
     func timerEngine(_ engine: TimerEngine, didCompleteSessionWithFocusSeconds seconds: Int) {
         guard let sessionId = activeSessionId else { return }
-
-        Task {
-            try? await dataManager.recordFocusSeconds(sessionId: sessionId, seconds: seconds)
-            try? await dataManager.endSession(sessionId: sessionId, wasComplete: true)
-        }
+        let sid = sessionId
 
         cleanupSession()
+
+        Task {
+            try? await dataManager.recordFocusSeconds(sessionId: sid, seconds: seconds)
+            try? await dataManager.endSession(sessionId: sid, wasComplete: true)
+        }
     }
 
     func timerEngine(_ engine: TimerEngine, didStopWithCompletedIntervals intervals: Int, totalFocusSeconds seconds: Int) {
         guard let sessionId = activeSessionId else { return }
-
-        Task {
-            try? await dataManager.recordFocusSeconds(sessionId: sessionId, seconds: seconds)
-            try? await dataManager.endSession(sessionId: sessionId, wasComplete: false)
-        }
+        let sid = sessionId
 
         cleanupSession()
+
+        Task {
+            try? await dataManager.recordFocusSeconds(sessionId: sid, seconds: seconds)
+            try? await dataManager.endSession(sessionId: sid, wasComplete: false)
+        }
     }
 
     // MARK: - Private Helpers
