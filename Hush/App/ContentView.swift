@@ -91,12 +91,10 @@ struct ContentView: View {
     private func setupCoordinator() {
         let engine = TimerEngine()
         let blocking = BlockingManager()
-        let focus = FocusManager()
         let dm = DataManager(modelContainer: modelContext.container)
         coordinator = SessionCoordinator(
             engine: engine,
             blockingManager: blocking,
-            focusManager: focus,
             dataManager: dm
         )
 

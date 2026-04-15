@@ -32,23 +32,6 @@ final class MockBlockingManager: BlockingManaging {
     }
 }
 
-// MARK: - Mock FocusManager
-
-final class MockFocusManager: FocusManaging {
-    var isSetUp: Bool = true
-    var focusActive: Bool = false
-
-    func activateFocus() {
-        guard isSetUp else { return }
-        focusActive = true
-    }
-
-    func deactivateFocus() {
-        guard isSetUp else { return }
-        focusActive = false
-    }
-}
-
 // MARK: - Test Helpers
 
 private func makeTestContainer() throws -> ModelContainer {
@@ -74,20 +57,18 @@ private func makeTestProfile(
 private func makeCoordinator(
     time: MockTimeProvider = MockTimeProvider(),
     blocking: MockBlockingManager = MockBlockingManager(),
-    focus: MockFocusManager = MockFocusManager(),
     container: ModelContainer? = nil
-) throws -> (SessionCoordinator, MockTimeProvider, MockBlockingManager, MockFocusManager) {
+) throws -> (SessionCoordinator, MockTimeProvider, MockBlockingManager) {
     let c = try container ?? makeTestContainer()
     let engine = TimerEngine(timeProvider: time)
     let dm = DataManager(modelContainer: c)
     let coordinator = SessionCoordinator(
         engine: engine,
         blockingManager: blocking,
-        focusManager: focus,
         dataManager: dm,
         defaults: UserDefaults.standard
     )
-    return (coordinator, time, blocking, focus)
+    return (coordinator, time, blocking)
 }
 
 // MARK: - Session Lifecycle
@@ -95,9 +76,9 @@ private func makeCoordinator(
 @Suite("SessionCoordinator Lifecycle")
 struct SessionCoordinatorLifecycleTests {
 
-    @Test("Start activates shields, focus, and timer")
+    @Test("Start activates shields and timer")
     func startActivatesAll() async throws {
-        let (coord, _, blocking, focus) = try makeCoordinator()
+        let (coord, _, blocking) = try makeCoordinator()
         let profile = makeTestProfile()
 
         await coord.start(profile: profile)
@@ -106,14 +87,13 @@ struct SessionCoordinatorLifecycleTests {
         #expect(coord.currentTimerState == .working(interval: 1))
         #expect(blocking.shieldsApplied == true)
         #expect(blocking.schedulesRegistered == true)
-        #expect(focus.focusActive == true)
     }
 
     @Test("Start skips shields when not authorized")
     func startSkipsShieldsWhenUnauthorized() async throws {
         let blocking = MockBlockingManager()
         blocking.isAuthorized = false
-        let (coord, _, _, _) = try makeCoordinator(blocking: blocking)
+        let (coord, _, _) = try makeCoordinator(blocking: blocking)
 
         await coord.start(profile: makeTestProfile())
 
@@ -122,20 +102,9 @@ struct SessionCoordinatorLifecycleTests {
         #expect(blocking.schedulesRegistered == false)
     }
 
-    @Test("Start skips focus when not set up")
-    func startSkipsFocusWhenNotSetUp() async throws {
-        let focus = MockFocusManager()
-        focus.isSetUp = false
-        let (coord, _, _, _) = try makeCoordinator(focus: focus)
-
-        await coord.start(profile: makeTestProfile())
-
-        #expect(focus.focusActive == false)
-    }
-
     @Test("Stop cleans up everything")
     func stopCleansUp() async throws {
-        let (coord, _, blocking, focus) = try makeCoordinator()
+        let (coord, _, blocking) = try makeCoordinator()
 
         await coord.start(profile: makeTestProfile())
         await coord.stop()
@@ -143,7 +112,6 @@ struct SessionCoordinatorLifecycleTests {
         #expect(coord.isSessionActive == false)
         #expect(blocking.shieldsApplied == false)
         #expect(blocking.schedulesRegistered == false)
-        #expect(focus.focusActive == false)
     }
 
     @Test("Double start is ignored")
@@ -165,7 +133,7 @@ struct SessionCoordinatorTransitionTests {
 
     @Test("Work → break removes shields")
     func workToBreakRemovesShields() async throws {
-        let (coord, time, blocking, _) = try makeCoordinator()
+        let (coord, time, blocking) = try makeCoordinator()
         let profile = makeTestProfile(work: 10, shortBreak: 5, cycles: 2)
 
         await coord.start(profile: profile)
@@ -182,7 +150,7 @@ struct SessionCoordinatorTransitionTests {
 
     @Test("Break → work re-applies shields")
     func breakToWorkReappliesShields() async throws {
-        let (coord, time, blocking, _) = try makeCoordinator()
+        let (coord, time, blocking) = try makeCoordinator()
         let profile = makeTestProfile(work: 10, shortBreak: 5, cycles: 2)
 
         await coord.start(profile: profile)
@@ -201,7 +169,7 @@ struct SessionCoordinatorTransitionTests {
 
     @Test("Interval label updates correctly")
     func intervalLabelUpdates() async throws {
-        let (coord, time, _, _) = try makeCoordinator()
+        let (coord, time, _) = try makeCoordinator()
         let profile = makeTestProfile(work: 10, shortBreak: 5, longBreak: 8, cycles: 2)
 
         await coord.start(profile: profile)
@@ -222,7 +190,7 @@ struct SessionCoordinatorTransitionTests {
 
     @Test("Session completion cleans up")
     func sessionCompletionCleansUp() async throws {
-        let (coord, time, blocking, focus) = try makeCoordinator()
+        let (coord, time, blocking) = try makeCoordinator()
         let profile = makeTestProfile(work: 10, shortBreak: 5, longBreak: 8, cycles: 1)
 
         await coord.start(profile: profile)
@@ -236,7 +204,6 @@ struct SessionCoordinatorTransitionTests {
         #expect(coord.currentTimerState == .completed)
         #expect(coord.isSessionActive == false)
         #expect(blocking.shieldsApplied == false)
-        #expect(focus.focusActive == false)
     }
 }
 
@@ -247,7 +214,7 @@ struct SessionCoordinatorOverrideTests {
 
     @Test("Begin override sets countdown state")
     func beginOverrideSetsState() async throws {
-        let (coord, _, _, _) = try makeCoordinator()
+        let (coord, _, _) = try makeCoordinator()
 
         await coord.start(profile: makeTestProfile())
         coord.beginOverrideFlow()
@@ -259,7 +226,7 @@ struct SessionCoordinatorOverrideTests {
 
     @Test("Cancel override resets all state")
     func cancelOverrideResets() async throws {
-        let (coord, _, _, _) = try makeCoordinator()
+        let (coord, _, _) = try makeCoordinator()
 
         await coord.start(profile: makeTestProfile())
         coord.beginOverrideFlow()
@@ -286,7 +253,7 @@ struct SessionCoordinatorOverrideTests {
 
     @Test("Reset countdown keeps override in progress")
     func resetCountdownKeepsInProgress() async throws {
-        let (coord, _, _, _) = try makeCoordinator()
+        let (coord, _, _) = try makeCoordinator()
 
         await coord.start(profile: makeTestProfile())
         coord.beginOverrideFlow()
@@ -299,7 +266,7 @@ struct SessionCoordinatorOverrideTests {
 
     @Test("Override ignored when not in work interval")
     func overrideIgnoredDuringBreak() async throws {
-        let (coord, time, _, _) = try makeCoordinator()
+        let (coord, time, _) = try makeCoordinator()
 
         await coord.start(profile: makeTestProfile(work: 10, shortBreak: 5, cycles: 2))
         time.advance(by: 10)
@@ -312,7 +279,7 @@ struct SessionCoordinatorOverrideTests {
 
     @Test("Override ignored when no session active")
     func overrideIgnoredWhenIdle() throws {
-        let (coord, _, _, _) = try makeCoordinator()
+        let (coord, _, _) = try makeCoordinator()
 
         coord.beginOverrideFlow()
         #expect(coord.isOverrideInProgress == false)

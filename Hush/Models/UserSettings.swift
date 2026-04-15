@@ -8,8 +8,6 @@ final class UserSettings {
     @Attribute(.unique) var id: UUID
     /// Whether Screen Time permission has been granted.
     var screenTimePermissionGranted: Bool
-    /// Whether the user has completed guided Focus setup in Settings.
-    var focusModeSetUp: Bool
     /// Currently selected profile ID.
     var activeProfileId: UUID?
     /// How long the override delay lasts in seconds (5–60).
@@ -24,7 +22,6 @@ final class UserSettings {
     init(
         id: UUID = UUID(),
         screenTimePermissionGranted: Bool = false,
-        focusModeSetUp: Bool = false,
         activeProfileId: UUID? = nil,
         overrideDelaySeconds: Int = 15,
         hasCompletedOnboarding: Bool = false,
@@ -33,7 +30,6 @@ final class UserSettings {
     ) {
         self.id = id
         self.screenTimePermissionGranted = screenTimePermissionGranted
-        self.focusModeSetUp = focusModeSetUp
         self.activeProfileId = activeProfileId
         self.overrideDelaySeconds = overrideDelaySeconds
         self.hasCompletedOnboarding = hasCompletedOnboarding

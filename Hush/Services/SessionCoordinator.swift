@@ -3,7 +3,7 @@ import Combine
 import SwiftData
 
 /// Orchestrates a focus session by coordinating the TimerEngine, BlockingManager,
-/// FocusManager, and DataManager. This is the single entry point for session lifecycle
+/// and DataManager. This is the single entry point for session lifecycle
 /// operations — UI views bind to this object, not to the individual services.
 @Observable
 final class SessionCoordinator: TimerEngineDelegate {
@@ -31,7 +31,6 @@ final class SessionCoordinator: TimerEngineDelegate {
 
     let engine: TimerEngine
     let blockingManager: any BlockingManaging
-    let focusManager: any FocusManaging
     let dataManager: DataManager
     private let notificationManager: NotificationManager
     private let defaults: UserDefaults
@@ -50,14 +49,12 @@ final class SessionCoordinator: TimerEngineDelegate {
     init(
         engine: TimerEngine,
         blockingManager: any BlockingManaging,
-        focusManager: any FocusManaging,
         dataManager: DataManager,
         notificationManager: NotificationManager = NotificationManager(),
         defaults: UserDefaults = SharedKeys.sharedDefaults
     ) {
         self.engine = engine
         self.blockingManager = blockingManager
-        self.focusManager = focusManager
         self.dataManager = dataManager
         self.notificationManager = notificationManager
         self.defaults = defaults
@@ -87,10 +84,7 @@ final class SessionCoordinator: TimerEngineDelegate {
             blockingManager.registerSchedules(for: profile, startingAt: Date())
         }
 
-        // 3. Activate Focus (if set up)
-        focusManager.activateFocus()
-
-        // 4. Request notification permission on first session, schedule notifications
+        // 3. Request notification permission on first session, schedule notifications
         if !hasRequestedNotificationPermission {
             notificationManager.requestPermissionIfNeeded()
             hasRequestedNotificationPermission = true
@@ -282,7 +276,6 @@ final class SessionCoordinator: TimerEngineDelegate {
     private func cleanupSession() {
         blockingManager.removeAllShields()
         blockingManager.unregisterAllSchedules()
-        focusManager.deactivateFocus()
         notificationManager.cancelAll()
 
         isSessionActive = false
@@ -413,7 +406,6 @@ final class SessionCoordinator: TimerEngineDelegate {
     private func cleanupStaleSession() {
         blockingManager.removeAllShields()
         blockingManager.unregisterAllSchedules()
-        focusManager.deactivateFocus()
         defaults.set(false, forKey: SharedKeys.isSessionActive)
         defaults.removeObject(forKey: SharedKeys.currentIntervalEndTime)
         clearOverrideFlag()

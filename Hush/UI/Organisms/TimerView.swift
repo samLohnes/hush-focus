@@ -10,7 +10,6 @@ struct TimerView: View {
     @State private var showProfilePicker = false
     @State private var showStopConfirmation = false
     @State private var showBlockingToast = false
-    @State private var showFocusToast = false
     @State private var activeProfileId: UUID?
     @State private var hasShownToasts = false
 
@@ -63,7 +62,6 @@ struct TimerView: View {
         }
         .animation(.easeInOut(duration: 0.3), value: coordinator.currentTimerState)
         .toast(isPresented: $showBlockingToast, message: "App blocking is off. Go to Profiles → ⚙️ to enable.")
-        .toast(isPresented: $showFocusToast, message: "Do Not Disturb is off. Go to Profiles → ⚙️ to enable.")
         .sheet(isPresented: $showStopConfirmation) {
             stopConfirmationSheet
                 .presentationDetents([.height(220)])
@@ -371,12 +369,6 @@ struct TimerView: View {
 
         if !coordinator.blockingManager.isAuthorized {
             withAnimation { showBlockingToast = true }
-        }
-        if !coordinator.focusManager.isSetUp {
-            let delay: TimeInterval = showBlockingToast ? 4 : 0
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                withAnimation { showFocusToast = true }
-            }
         }
     }
 }
