@@ -1,6 +1,6 @@
 # Hush
 
-A native iOS focus timer with real app blocking. Set a work duration, block distracting apps at the system level, and focus. When time's up, take a break — your apps unlock automatically.
+A native iOS focus timer with real app blocking. Set a work duration, block distracting apps at the system level, and focus. When time's up, a notification is sent to take a break. Your apps unlock automatically.
 
 Built with SwiftUI, SwiftData, and Apple's Screen Time APIs (FamilyControls, ManagedSettings, DeviceActivity).
 
@@ -67,7 +67,7 @@ Or use **Cmd+U** in Xcode with the HushTests scheme selected.
 
 ## Project Structure
 
-The Xcode project is generated from `project.yml` — don't edit `Hush.xcodeproj` directly. After adding or removing source files, regenerate:
+The Xcode project is generated from `project.yml` don't edit `Hush.xcodeproj` directly. After adding or removing source files, regenerate:
 
 ```
 xcodegen generate
